@@ -23,15 +23,18 @@ export class HomePage {
     this.dashboardHeading = page.getByRole('heading', { name: 'Dashboard' });
   }
 
-  async navigateToLogin(): Promise<void> {
+    async navigateToLogin(): Promise<void> {
+
     await this.page.goto('/web/index.php/auth/login');
   }
 
-  async navigateToDashboard(): Promise<void> {
+    async navigateToDashboard(): Promise<void> {
+
     await this.page.goto('/web/index.php/dashboard/index');
   }
 
-  async login(username: string, password: string): Promise<void> {
+    async login(username: string, password: string): Promise<void> {
+
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
     await this.loginBtn.click();

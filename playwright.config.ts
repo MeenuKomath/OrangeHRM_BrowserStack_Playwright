@@ -28,7 +28,7 @@ export default defineConfig({
         : [['list'], ['html', { open: 'on-failure' }]],
 
     use: {
-        baseURL: process.env.BASE_URL ,
+        baseURL: process.env.BASE_URL || 'https://opensource-demo.orangehrmlive.com/',
         trace: 'on-first-retry',
         screenshot: 'only-on-failure',
         video: 'on',

@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment & Authentication Secrets
+.env
+.auth/
+/playwright/.auth/
+
+# Playwright Reports & Artifacts
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# IDE & OS Files
+.vs/
+.vscode/
+.DS_Store

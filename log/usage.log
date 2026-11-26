@@ -1,0 +1,434 @@
+2026-11-26 16:42:29 - [32minfo[39m: Reading configs from D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\browserstack.yml
+2026-11-26 16:42:29 - [32minfo[39m: Log Directory has been set to D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\log
+2026-11-26 16:42:29 - [32minfo[39m: Running SDK with args C:\Program Files\nodejs\node.exe D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\node_modules\browserstack-node-sdk\src\bin\runner.js playwright test
+2026-11-26 16:42:29 - [32minfo[39m: SDK run started with id: 29a18de2-13d9-486b-80f9-78fc4c6716b0
+2026-11-26 16:42:29 - [31merror[39m: Error: userName or accessKey is not defined
+    at BrowserStackSetup.preInitialize (D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\node_modules\browserstack-node-sdk\src\helpers\BrowserStackSetup.js:1:10328)
+    at BrowserStackSetup.initialize (D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\node_modules\browserstack-node-sdk\src\helpers\BrowserStackSetup.js:1:13941)
+    at D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\node_modules\browserstack-node-sdk\src\bin\playwright\command.js:2:15122
+    at PerformanceTester.measure (D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\node_modules\browserstack-node-sdk\src\helpers\performance\performance-tester.js:1:12028)
+    at D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\node_modules\browserstack-node-sdk\src\helpers\performance\performance-tester.js:1:13659
+    at run (D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\node_modules\browserstack-node-sdk\src\bin\playwright\command.js:2:27156)
+    at Object.aCqKS (D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\node_modules\browserstack-node-sdk\src\bin\runner.js:2:6012)
+    at captureError (D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\node_modules\browserstack-node-sdk\src\bin\runner.js:2:6270)
+    at Object.hmHkL (D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\node_modules\browserstack-node-sdk\src\bin\runner.js:2:17302)
+    at D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\node_modules\browserstack-node-sdk\src\bin\runner.js:2:18729
+2026-11-26 16:53:51 - [32minfo[39m: Reading configs from D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\browserstack.yml
+2026-11-26 16:53:51 - [32minfo[39m: Log Directory has been set to D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\log
+2026-11-26 16:53:52 - [32minfo[39m: Running SDK with args C:\Program Files\nodejs\node.exe D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\node_modules\browserstack-node-sdk\src\bin\runner.js playwright test
+2026-11-26 16:53:52 - [32minfo[39m: SDK run started with id: f58ca02c-3e82-4e9f-aec9-746d2b0bc96b
+2026-11-26 16:53:52 - [32minfo[39m: Project and debug logs are captured by default. To disable, set disableAutoCaptureLogs: true in config.
+2026-11-26 16:53:55 - [32minfo[39m: [BrowserstackCLI] startMain: Starting main process
+2026-11-26 16:53:55 - [32minfo[39m: [CLIUtils] Current CLI Path Found: 
+2026-11-26 16:54:22 - [32minfo[39m: [BrowserstackCLI] spawning command='C:\Users\USER\.browserstack\cli\binary-win-x64.exe,sdk'
+2026-11-26 16:54:27 - [32minfo[39m: [BrowserstackCLI] CLI params loaded: {"id":"2bb15604-ea3d-4e00-80a7-c0c5246c0a4b","listen":"127.0.0.1:5400","port":"5400"}
+2026-11-26 16:54:27 - [32minfo[39m: [GrpcClient] Connected to gRPC server at 127.0.0.1:5400
+2026-11-26 16:54:27 - [32minfo[39m: [GrpcClient] Initialized gRPC client with bin session id: 2bb15604-ea3d-4e00-80a7-c0c5246c0a4b and listen address: 127.0.0.1:5400
+2026-11-26 16:54:27 - [32minfo[39m: [GrpcClient] startBinSession: Calling startBinSession
+2026-11-26 16:54:27 - [32minfo[39m: [GrpcClient] setCliArgs: cliArgs=["playwright","test"], parsedConfig=[]
+2026-11-26 16:54:32 - [32minfo[39m: [GrpcClient] StartBinSession successful
+2026-11-26 16:54:32 - [32minfo[39m: [BrowserstackCLI] loadModules: Loading modules
+2026-11-26 16:54:32 - [32minfo[39m: [BrowserstackCLI] loadModules: binSessionId=2bb15604-ea3d-4e00-80a7-c0c5246c0a4b
+2026-11-26 16:54:32 - [32minfo[39m: [BrowserstackCLI] loading Modules.
+2026-11-26 16:54:32 - [32minfo[39m: [BrowserstackCLI] setCliArgs: cliArgs=["playwright","test"]
+2026-11-26 16:54:32 - [32minfo[39m: [BrowserstackCLI] Accessibility success=false
+2026-11-26 16:54:35 - [32minfo[39m: [BrowserstackCLI] Starting as child process with session ID: 2bb15604-ea3d-4e00-80a7-c0c5246c0a4b
+2026-11-26 16:54:35 - [32minfo[39m: [GrpcClient] Connected to gRPC server at 127.0.0.1:5400
+2026-11-26 16:54:35 - [32minfo[39m: [GrpcClient] Connecting bin session
+2026-11-26 16:54:35 - [32minfo[39m: [GrpcClient] ConnectBinSession successful
+2026-11-26 16:54:35 - [32minfo[39m: [BrowserstackCLI] loadModules: Loading modules
+2026-11-26 16:54:35 - [32minfo[39m: [BrowserstackCLI] loadModules: binSessionId=2bb15604-ea3d-4e00-80a7-c0c5246c0a4b
+2026-11-26 16:54:35 - [32minfo[39m: [BrowserstackCLI] loading Modules.
+2026-11-26 16:54:35 - [32minfo[39m: [BrowserstackCLI] Accessibility success=false
+2026-11-26 16:54:35 - [33mwarn[39m: [modifyPlaywrightConf] This build has the Playwright HTML reporter server set to open by default; the report server stays open after the run. Delays in exiting the process may lead to incomplete reporting on the BrowserStack Dashboard. Set the html reporter's open option to 'never' (or PLAYWRIGHT_HTML_OPEN=never) for the process to exit cleanly.
+2026-11-26 16:54:36 - [32minfo[39m: Setting up TestInfo directory at D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\log\.obs_test_details-pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr
+2026-11-26 16:54:36 - [32minfo[39m: [PlaywrightTestFramework] trackPlaywrightInstance: created instance for target=26448:0, state=TestFrameworkState.INIT_TEST
+2026-11-26 16:54:36 - [32minfo[39m: [PlaywrightTestFramework] trackPlaywrightInstance: saved instance contextId=e5526d1e291244236aac1c75da31aa289c6173cf741393fffebc838216640ff9 target=26448:0
+2026-11-26 16:54:38 - [32minfo[39m: [BrowserstackCLI] Starting as child process with session ID: 2bb15604-ea3d-4e00-80a7-c0c5246c0a4b
+2026-11-26 16:54:38 - [32minfo[39m: [GrpcClient] Connected to gRPC server at 127.0.0.1:5400
+2026-11-26 16:54:38 - [32minfo[39m: [GrpcClient] Connecting bin session
+2026-11-26 16:54:38 - [32minfo[39m: [GrpcClient] ConnectBinSession successful
+2026-11-26 16:54:38 - [32minfo[39m: [BrowserstackCLI] loadModules: Loading modules
+2026-11-26 16:54:38 - [32minfo[39m: [BrowserstackCLI] loadModules: binSessionId=2bb15604-ea3d-4e00-80a7-c0c5246c0a4b
+2026-11-26 16:54:38 - [32minfo[39m: [BrowserstackCLI] loading Modules.
+2026-11-26 16:54:38 - [32minfo[39m: [BrowserstackCLI] Accessibility success=false
+2026-11-26 16:54:38 - [33mwarn[39m: [modifyPlaywrightConf] This build has the Playwright HTML reporter server set to open by default; the report server stays open after the run. Delays in exiting the process may lead to incomplete reporting on the BrowserStack Dashboard. Set the html reporter's open option to 'never' (or PLAYWRIGHT_HTML_OPEN=never) for the process to exit cleanly.
+2026-11-26 16:54:38 - [32minfo[39m: [GrpcClient] Sending TestFrameworkEvent
+2026-11-26 16:54:38 - [32minfo[39m: [BrowserstackCLI] Starting as child process with session ID: 2bb15604-ea3d-4e00-80a7-c0c5246c0a4b
+2026-11-26 16:54:38 - [32minfo[39m: [GrpcClient] TestFrameworkEvent request successful
+2026-11-26 16:54:38 - [32minfo[39m: [BrowserstackCLI] startChild: client and channel already exist, stopping here
+2026-11-26 16:54:38 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: created instance for target=20908:0, state=AutomationFrameworkState.CREATE
+2026-11-26 16:54:38 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: saved instance contextId=104b17bc5d3948cbf68d889b5561f394c683afb05be2ec2de9440bd55dde9b77 target=20908:0
+2026-11-26 16:54:40 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: instance already exists
+2026-11-26 16:54:40 - [32minfo[39m: [GrpcClient] Sending DriverInit
+2026-11-26 16:54:40 - [32minfo[39m: [GrpcClient] DriverInit request successful
+2026-11-26 16:54:41 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: instance already exists
+2026-11-26 16:54:42 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: instance already exists
+2026-11-26 16:54:42 - [32minfo[39m: [GrpcClient] Sending TestSessionEvent
+2026-11-26 16:54:42 - [32minfo[39m: [GrpcClient] TestSessionEvent request successful
+2026-11-26 16:54:42 - [32minfo[39m: [ObservabilityModule] onBeforeTest: TEST REPORTING AND ANALYTICS sync done
+2026-11-26 16:54:57 - [32minfo[39m: Automate test case execution has ended. Processing for accessibility testing is underway. 
+2026-11-26 16:54:57 - [33mwarn[39m: Not a valid Accessibility Automation session for playwright-page, cannot perform scan with retry.
+2026-11-26 16:54:57 - [33mwarn[39m: Not a valid Accessibility Automation session for playwright-page, cannot save accessibility results with retry.
+2026-11-26 16:54:57 - [32minfo[39m: Accessibility testing for this test case has ended.
+2026-11-26 16:54:58 - [32minfo[39m: [Accessibility] afterTestHook state: accessibilityPlatform=false, bstackA11yShouldScan=true
+2026-11-26 16:54:58 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: instance already exists
+2026-11-26 16:54:58 - [32minfo[39m: [PlaywrightDriverModule] testId: fae614d31f085391e0fe-42ce3a37f94123a4e345
+2026-11-26 16:54:58 - [32minfo[39m: [PlaywrightDriverModule] testData from onAfterTest: {
+  test_framework_name: 'Playwright',
+  test_framework_version: '1.65.1',
+  test_logs: [],
+  test_hooks_finished: {},
+  test_hooks_started: {},
+  test_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+  test_result: 'pending',
+  automate_session_name: 'auth.setup.spec.ts - authenticate as Admin',
+  test_file_path: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\auth.setup.spec.ts',
+  test_id: 'fae614d31f085391e0fe-42ce3a37f94123a4e345',
+  test_name: 'authenticate as Admin',
+  test_location: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\auth.setup.spec.ts',
+  test_code: 'async ({\n' +
+    '  page,\n' +
+    '  homePage\n' +
+    '}) => {\n' +
+    '  await homePage.navigateToLogin();\n' +
+    '  await (0, _pomFixtures.expect)(homePage.usernameInput).toBeVisible({\n' +
+    '    timeout: 20000\n' +
+    '  });\n' +
+    '  await homePage.login(process.env.ADMIN_USERNAME, process.env.ADMIN_PASSWORD);\n' +
+    '  await (0, _pomFixtures.expect)(homePage.dashboardHeading).toBeVisible({\n' +
+    '    timeout: 20000\n' +
+    '  });\n' +
+    '  await page.context().storageState({\n' +
+    '    path: authFile\n' +
+    '  });\n' +
+    '}',
+  test_tags: [],
+  test_started_at: '2026-11-26T12:54:38.320Z',
+  test_scope: 'auth.setup.spec.ts - authenticate as Admin',
+  test_scopes: [],
+  test_rerun_name: ' setup auth.setup.spec.ts authenticate as Admin'
+}
+2026-11-26 16:54:58 - [32minfo[39m: [GrpcClient] Sending TestSessionEvent
+2026-11-26 16:54:58 - [32minfo[39m: [GrpcClient] TestSessionEvent request successful
+2026-11-26 16:54:58 - [31merror[39m: [PlaywrightDriverModule] markSessionStatus: page closed and no hashed_id — session will remain UNMARKED
+2026-11-26 16:54:58 - [32minfo[39m: getting screenshots results.
+2026-11-26 16:54:58 - [32minfo[39m: [GrpcClient] Sending LogCreatedEvent
+2026-11-26 16:54:58 - [32minfo[39m: [GrpcClient] LogCreatedEvent request successful
+2026-11-26 16:54:58 - [32minfo[39m: [GrpcClient] Sending TestFrameworkEvent
+2026-11-26 16:54:58 - [32minfo[39m: [GrpcClient] TestFrameworkEvent request successful
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] Starting as child process with session ID: 2bb15604-ea3d-4e00-80a7-c0c5246c0a4b
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] Starting as child process with session ID: 2bb15604-ea3d-4e00-80a7-c0c5246c0a4b
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] Connected to gRPC server at 127.0.0.1:5400
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] Connecting bin session
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] ConnectBinSession successful
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] Connected to gRPC server at 127.0.0.1:5400
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] Connecting bin session
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] ConnectBinSession successful
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] loadModules: Loading modules
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] loadModules: binSessionId=2bb15604-ea3d-4e00-80a7-c0c5246c0a4b
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] loading Modules.
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] Accessibility success=false
+2026-11-26 16:55:01 - [33mwarn[39m: [modifyPlaywrightConf] This build has the Playwright HTML reporter server set to open by default; the report server stays open after the run. Delays in exiting the process may lead to incomplete reporting on the BrowserStack Dashboard. Set the html reporter's open option to 'never' (or PLAYWRIGHT_HTML_OPEN=never) for the process to exit cleanly.
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] loadModules: Loading modules
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] loadModules: binSessionId=2bb15604-ea3d-4e00-80a7-c0c5246c0a4b
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] loading Modules.
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] Accessibility success=false
+2026-11-26 16:55:01 - [33mwarn[39m: [modifyPlaywrightConf] This build has the Playwright HTML reporter server set to open by default; the report server stays open after the run. Delays in exiting the process may lead to incomplete reporting on the BrowserStack Dashboard. Set the html reporter's open option to 'never' (or PLAYWRIGHT_HTML_OPEN=never) for the process to exit cleanly.
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] Sending TestFrameworkEvent
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] Sending TestFrameworkEvent
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] TestFrameworkEvent request successful
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] TestFrameworkEvent request successful
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] Sending TestFrameworkEvent
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] Starting as child process with session ID: 2bb15604-ea3d-4e00-80a7-c0c5246c0a4b
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] Sending TestFrameworkEvent
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] TestFrameworkEvent request successful
+2026-11-26 16:55:01 - [32minfo[39m: [GrpcClient] TestFrameworkEvent request successful
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] Starting as child process with session ID: 2bb15604-ea3d-4e00-80a7-c0c5246c0a4b
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] startChild: client and channel already exist, stopping here
+2026-11-26 16:55:01 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: created instance for target=10636:0, state=AutomationFrameworkState.CREATE
+2026-11-26 16:55:01 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: saved instance contextId=fd19876d4cddf302fa41da4e532915c02696e722f07bf93675cfd21719d2d4dd target=10636:0
+2026-11-26 16:55:01 - [32minfo[39m: [BrowserstackCLI] startChild: client and channel already exist, stopping here
+2026-11-26 16:55:01 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: created instance for target=1260:0, state=AutomationFrameworkState.CREATE
+2026-11-26 16:55:01 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: saved instance contextId=743377a7bfa8bfb86bc11958b116a7c116264eade53f5303ee1dfef6375dfd51 target=1260:0
+2026-11-26 16:55:02 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: instance already exists
+2026-11-26 16:55:02 - [32minfo[39m: [GrpcClient] Sending DriverInit
+2026-11-26 16:55:02 - [32minfo[39m: [GrpcClient] DriverInit request successful
+2026-11-26 16:55:02 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: instance already exists
+2026-11-26 16:55:02 - [32minfo[39m: [GrpcClient] Sending DriverInit
+2026-11-26 16:55:02 - [32minfo[39m: [GrpcClient] DriverInit request successful
+2026-11-26 16:55:03 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: instance already exists
+2026-11-26 16:55:03 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: instance already exists
+2026-11-26 16:55:03 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: instance already exists
+2026-11-26 16:55:03 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: instance already exists
+2026-11-26 16:55:03 - [32minfo[39m: [GrpcClient] Sending TestSessionEvent
+2026-11-26 16:55:03 - [32minfo[39m: [GrpcClient] Sending TestSessionEvent
+2026-11-26 16:55:03 - [32minfo[39m: [GrpcClient] TestSessionEvent request successful
+2026-11-26 16:55:03 - [32minfo[39m: [GrpcClient] TestSessionEvent request successful
+2026-11-26 16:55:03 - [32minfo[39m: [ObservabilityModule] onBeforeTest: TEST REPORTING AND ANALYTICS sync done
+2026-11-26 16:55:03 - [32minfo[39m: [ObservabilityModule] onBeforeTest: TEST REPORTING AND ANALYTICS sync done
+2026-11-26 16:55:13 - [32minfo[39m: [GrpcClient] Sending LogCreatedEvent
+2026-11-26 16:55:13 - [32minfo[39m: [GrpcClient] LogCreatedEvent request successful
+2026-11-26 16:55:13 - [32minfo[39m: [GrpcClient] Sending TestFrameworkEvent
+2026-11-26 16:55:13 - [32minfo[39m: [GrpcClient] TestFrameworkEvent request successful
+2026-11-26 16:55:14 - [32minfo[39m: [GrpcClient] Sending LogCreatedEvent
+2026-11-26 16:55:14 - [32minfo[39m: [GrpcClient] LogCreatedEvent request successful
+2026-11-26 16:55:14 - [32minfo[39m: [GrpcClient] Sending TestFrameworkEvent
+2026-11-26 16:55:14 - [32minfo[39m: [GrpcClient] TestFrameworkEvent request successful
+2026-11-26 16:55:49 - [32minfo[39m: Automate test case execution has ended. Processing for accessibility testing is underway. 
+2026-11-26 16:55:49 - [33mwarn[39m: Not a valid Accessibility Automation session for playwright-page, cannot perform scan with retry.
+2026-11-26 16:55:49 - [33mwarn[39m: Not a valid Accessibility Automation session for playwright-page, cannot save accessibility results with retry.
+2026-11-26 16:55:49 - [32minfo[39m: Accessibility testing for this test case has ended.
+2026-11-26 16:55:49 - [32minfo[39m: [Accessibility] afterTestHook state: accessibilityPlatform=false, bstackA11yShouldScan=true
+2026-11-26 16:55:49 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: instance already exists
+2026-11-26 16:55:49 - [32minfo[39m: [PlaywrightDriverModule] testId: 3c37713e1e72b903cb86-bdc552140e729cbe0de5
+2026-11-26 16:55:49 - [32minfo[39m: [PlaywrightDriverModule] testData from onAfterTest: {
+  test_framework_name: 'Playwright',
+  test_framework_version: '1.65.1',
+  test_logs: [],
+  test_hooks_finished: {},
+  test_hooks_started: {},
+  test_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+  test_result: 'pending',
+  automate_session_name: 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) - Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+  test_file_path: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+  test_id: '3c37713e1e72b903cb86-bdc552140e729cbe0de5',
+  test_name: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+  test_location: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+  test_code: 'async ({\n' +
+    '      pimPage,\n' +
+    '      adminPage,\n' +
+    '      leavePage\n' +
+    '    }) => {\n' +
+    '      const uniqueId = `${Math.floor(10000 + Math.random() * 90000)}`;\n' +
+    '      const lastName = `${emp.LastName}${uniqueId}`;\n' +
+    '      const fullName = `${emp.FirstName} ${lastName}`;\n' +
+    '      const username = `${emp.UserName}_${uniqueId}`;\n' +
+    '      const leaveDate = formatLeaveDate(leave.LeaveDate, index);\n' +
+    '      _logger.Logger.info(`Starting Lifecycle [${index + 1}] -> Employee: "${emp.FirstName} ${emp.LastName}" | ID: ${uniqueId} | Role: ${emp.UserRole} | Username: ${username} | Leave: "${leave.LeaveType}" on ${leaveDate}`);\n' +
+    "      await _pomFixtures.test.step('1. PIM Module: Onboard employee from Excel data', async () => {\n" +
+    "        _logger.Logger.step('1. PIM Module: Employee Onboarding');\n" +
+    '        await pimPage.navigateToPim();\n' +
+    '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+    '        await pimPage.openAddEmployeeForm();\n' +
+    '        await (0, _pomFixtures.expect)(pimPage.addEmployeeHeading).toBeVisible();\n' +
+    '        await pimPage.onboardEmployee(emp.FirstName, lastName, uniqueId);\n' +
+    '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+    "          hasText: 'Successfully Saved'\n" +
+    '        })).toBeVisible({\n' +
+    '          timeout: 10000\n' +
+    '        });\n' +
+    '        _logger.Logger.info(`Employee "${emp.FirstName} ${emp.LastName}" (ID: ${uniqueId}) onboarded successfully.`);\n' +
+    '      });\n' +
+    "      await _pomFixtures.test.step('2. Admin Module: Assign RBAC role & verify user', async () => {\n" +
+    "        _logger.Logger.step('2. Admin Module: RBAC User Creation');\n" +
+    '        await adminPage.navigateToAdmin();\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+    '        await adminPage.openAddUserForm();\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.addUserHeading).toBeVisible();\n' +
+    '        await adminPage.createSystemUser(emp.UserRole, fullName, username, emp.Password);\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+    "          hasText: 'Successfully Saved'\n" +
+    '        })).toBeVisible({\n' +
+    '          timeout: 10000\n' +
+    '        });\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible({\n' +
+    '          timeout: 10000\n' +
+    '        });\n' +
+    '        await adminPage.searchSystemUser(username);\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toContainText(emp.UserRole);\n' +
+    '        _logger.Logger.info(`Verified system user "${username}" with role "${emp.UserRole}" in Admin table.`);\n' +
+    '      });\n' +
+    "      await _pomFixtures.test.step('3. Leave Module: Assign leave from CSV data', async () => {\n" +
+    "        _logger.Logger.step('3. Leave Module: Leave Assignment');\n" +
+    '        await leavePage.navigateToLeave();\n' +
+    '        await (0, _pomFixtures.expect)(leavePage.leaveHeading).toBeVisible();\n' +
+    '        await leavePage.openAssignLeaveTab();\n' +
+    '        await (0, _pomFixtures.expect)(leavePage.assignLeaveHeading).toBeVisible();\n' +
+    '        await leavePage.assignLeaveToEmployee(fullName, leave.LeaveType, leaveDate);\n' +
+    '        await (0, _pomFixtures.expect)(leavePage.toastMessage.filter({\n' +
+    "          hasText: 'Successfully Saved'\n" +
+    '        })).toBeVisible({\n' +
+    '          timeout: 10000\n' +
+    '        });\n' +
+    '        _logger.Logger.info(`Assigned "${leave.LeaveType}" to "${fullName}" for date ${leaveDate}.`);\n' +
+    '      });\n' +
+    "      await _pomFixtures.test.step('4. Cleanup: Delete system user & employee record', async () => {\n" +
+    "        _logger.Logger.step('4. Cleanup: Teardown Test Data');\n" +
+    '        await adminPage.navigateToAdmin();\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+    '        await adminPage.searchSystemUser(username);\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+    '        await adminPage.deleteSystemUser(username);\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+    "          hasText: 'Successfully Deleted'\n" +
+    '        })).toBeVisible({\n' +
+    '          timeout: 10000\n' +
+    '        });\n' +
+    '        _logger.Logger.info(`Deleted system user "${username}".`);\n' +
+    '        await pimPage.navigateToPim();\n' +
+    '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+    '        await pimPage.searchEmployeeById(uniqueId);\n' +
+    '        await (0, _pomFixtures.expect)(pimPage.employeeRowById(uniqueId)).toBeVisible();\n' +
+    '        await pimPage.deleteEmployeeById(uniqueId);\n' +
+    '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+    "          hasText: 'Successfully Deleted'\n" +
+    '        })).toBeVisible({\n' +
+    '          timeout: 10000\n' +
+    '        });\n' +
+    '        _logger.Logger.info(`Deleted employee record "${fullName}" (ID: ${uniqueId}). Cleanup complete.`);\n' +
+    '      });\n' +
+    '    }',
+  test_tags: [],
+  test_started_at: '2026-11-26T12:55:01.283Z',
+  test_scope: 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) - Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+  test_scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+  test_rerun_name: ' chromium employee.spec.ts OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) Lifecycle [1]: Meenu (Admin) - CAN - Matternity'
+}
+2026-11-26 16:55:49 - [32minfo[39m: [GrpcClient] Sending TestSessionEvent
+2026-11-26 16:55:49 - [32minfo[39m: [GrpcClient] TestSessionEvent request successful
+2026-11-26 16:55:49 - [31merror[39m: [PlaywrightDriverModule] markSessionStatus: page closed and no hashed_id — session will remain UNMARKED
+2026-11-26 16:55:49 - [32minfo[39m: getting screenshots results.
+2026-11-26 16:55:49 - [32minfo[39m: [GrpcClient] Sending LogCreatedEvent
+2026-11-26 16:55:49 - [32minfo[39m: [GrpcClient] LogCreatedEvent request successful
+2026-11-26 16:55:49 - [32minfo[39m: [GrpcClient] Sending LogCreatedEvent
+2026-11-26 16:55:49 - [32minfo[39m: [GrpcClient] LogCreatedEvent request successful
+2026-11-26 16:55:49 - [32minfo[39m: [GrpcClient] Sending TestFrameworkEvent
+2026-11-26 16:55:49 - [32minfo[39m: [GrpcClient] TestFrameworkEvent request successful
+2026-11-26 16:55:50 - [32minfo[39m: Automate test case execution has ended. Processing for accessibility testing is underway. 
+2026-11-26 16:55:50 - [33mwarn[39m: Not a valid Accessibility Automation session for playwright-page, cannot perform scan with retry.
+2026-11-26 16:55:50 - [33mwarn[39m: Not a valid Accessibility Automation session for playwright-page, cannot save accessibility results with retry.
+2026-11-26 16:55:50 - [32minfo[39m: Accessibility testing for this test case has ended.
+2026-11-26 16:55:50 - [32minfo[39m: [Accessibility] afterTestHook state: accessibilityPlatform=false, bstackA11yShouldScan=true
+2026-11-26 16:55:50 - [32minfo[39m: [PlaywrightAutomationFramework] trackPlaywrightInstance: instance already exists
+2026-11-26 16:55:50 - [32minfo[39m: [PlaywrightDriverModule] testId: 3c37713e1e72b903cb86-31fa5d3ba51a919eb073
+2026-11-26 16:55:50 - [32minfo[39m: [PlaywrightDriverModule] testData from onAfterTest: {
+  test_framework_name: 'Playwright',
+  test_framework_version: '1.65.1',
+  test_logs: [],
+  test_hooks_finished: {},
+  test_hooks_started: {},
+  test_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+  test_result: 'pending',
+  automate_session_name: 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) - Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+  test_file_path: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+  test_id: '3c37713e1e72b903cb86-31fa5d3ba51a919eb073',
+  test_name: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+  test_location: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+  test_code: 'async ({\n' +
+    '      pimPage,\n' +
+    '      adminPage,\n' +
+    '      leavePage\n' +
+    '    }) => {\n' +
+    '      const uniqueId = `${Math.floor(10000 + Math.random() * 90000)}`;\n' +
+    '      const lastName = `${emp.LastName}${uniqueId}`;\n' +
+    '      const fullName = `${emp.FirstName} ${lastName}`;\n' +
+    '      const username = `${emp.UserName}_${uniqueId}`;\n' +
+    '      const leaveDate = formatLeaveDate(leave.LeaveDate, index);\n' +
+    '      _logger.Logger.info(`Starting Lifecycle [${index + 1}] -> Employee: "${emp.FirstName} ${emp.LastName}" | ID: ${uniqueId} | Role: ${emp.UserRole} | Username: ${username} | Leave: "${leave.LeaveType}" on ${leaveDate}`);\n' +
+    "      await _pomFixtures.test.step('1. PIM Module: Onboard employee from Excel data', async () => {\n" +
+    "        _logger.Logger.step('1. PIM Module: Employee Onboarding');\n" +
+    '        await pimPage.navigateToPim();\n' +
+    '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+    '        await pimPage.openAddEmployeeForm();\n' +
+    '        await (0, _pomFixtures.expect)(pimPage.addEmployeeHeading).toBeVisible();\n' +
+    '        await pimPage.onboardEmployee(emp.FirstName, lastName, uniqueId);\n' +
+    '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+    "          hasText: 'Successfully Saved'\n" +
+    '        })).toBeVisible({\n' +
+    '          timeout: 10000\n' +
+    '        });\n' +
+    '        _logger.Logger.info(`Employee "${emp.FirstName} ${emp.LastName}" (ID: ${uniqueId}) onboarded successfully.`);\n' +
+    '      });\n' +
+    "      await _pomFixtures.test.step('2. Admin Module: Assign RBAC role & verify user', async () => {\n" +
+    "        _logger.Logger.step('2. Admin Module: RBAC User Creation');\n" +
+    '        await adminPage.navigateToAdmin();\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+    '        await adminPage.openAddUserForm();\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.addUserHeading).toBeVisible();\n' +
+    '        await adminPage.createSystemUser(emp.UserRole, fullName, username, emp.Password);\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+    "          hasText: 'Successfully Saved'\n" +
+    '        })).toBeVisible({\n' +
+    '          timeout: 10000\n' +
+    '        });\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible({\n' +
+    '          timeout: 10000\n' +
+    '        });\n' +
+    '        await adminPage.searchSystemUser(username);\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toContainText(emp.UserRole);\n' +
+    '        _logger.Logger.info(`Verified system user "${username}" with role "${emp.UserRole}" in Admin table.`);\n' +
+    '      });\n' +
+    "      await _pomFixtures.test.step('3. Leave Module: Assign leave from CSV data', async () => {\n" +
+    "        _logger.Logger.step('3. Leave Module: Leave Assignment');\n" +
+    '        await leavePage.navigateToLeave();\n' +
+    '        await (0, _pomFixtures.expect)(leavePage.leaveHeading).toBeVisible();\n' +
+    '        await leavePage.openAssignLeaveTab();\n' +
+    '        await (0, _pomFixtures.expect)(leavePage.assignLeaveHeading).toBeVisible();\n' +
+    '        await leavePage.assignLeaveToEmployee(fullName, leave.LeaveType, leaveDate);\n' +
+    '        await (0, _pomFixtures.expect)(leavePage.toastMessage.filter({\n' +
+    "          hasText: 'Successfully Saved'\n" +
+    '        })).toBeVisible({\n' +
+    '          timeout: 10000\n' +
+    '        });\n' +
+    '        _logger.Logger.info(`Assigned "${leave.LeaveType}" to "${fullName}" for date ${leaveDate}.`);\n' +
+    '      });\n' +
+    "      await _pomFixtures.test.step('4. Cleanup: Delete system user & employee record', async () => {\n" +
+    "        _logger.Logger.step('4. Cleanup: Teardown Test Data');\n" +
+    '        await adminPage.navigateToAdmin();\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+    '        await adminPage.searchSystemUser(username);\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+    '        await adminPage.deleteSystemUser(username);\n' +
+    '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+    "          hasText: 'Successfully Deleted'\n" +
+    '        })).toBeVisible({\n' +
+    '          timeout: 10000\n' +
+    '        });\n' +
+    '        _logger.Logger.info(`Deleted system user "${username}".`);\n' +
+    '        await pimPage.navigateToPim();\n' +
+    '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+    '        await pimPage.searchEmployeeById(uniqueId);\n' +
+    '        await (0, _pomFixtures.expect)(pimPage.employeeRowById(uniqueId)).toBeVisible();\n' +
+    '        await pimPage.deleteEmployeeById(uniqueId);\n' +
+    '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+    "          hasText: 'Successfully Deleted'\n" +
+    '        })).toBeVisible({\n' +
+    '          timeout: 10000\n' +
+    '        });\n' +
+    '        _logger.Logger.info(`Deleted employee record "${fullName}" (ID: ${uniqueId}). Cleanup complete.`);\n' +
+    '      });\n' +
+    '    }',
+  test_tags: [],
+  test_started_at: '2026-11-26T12:55:01.280Z',
+  test_scope: 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) - Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+  test_scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+  test_rerun_name: ' chromium employee.spec.ts OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) Lifecycle [2]: Priya (ESS) - CAN - FMLA'
+}
+2026-11-26 16:55:50 - [32minfo[39m: [GrpcClient] Sending TestSessionEvent
+2026-11-26 16:55:50 - [32minfo[39m: [GrpcClient] TestSessionEvent request successful
+2026-11-26 16:55:50 - [31merror[39m: [PlaywrightDriverModule] markSessionStatus: page closed and no hashed_id — session will remain UNMARKED
+2026-11-26 16:55:50 - [32minfo[39m: getting screenshots results.
+2026-11-26 16:55:50 - [32minfo[39m: [GrpcClient] Sending LogCreatedEvent
+2026-11-26 16:55:50 - [32minfo[39m: [GrpcClient] LogCreatedEvent request successful
+2026-11-26 16:55:50 - [32minfo[39m: [GrpcClient] Sending LogCreatedEvent
+2026-11-26 16:55:50 - [32minfo[39m: [GrpcClient] LogCreatedEvent request successful
+2026-11-26 16:55:50 - [32minfo[39m: [GrpcClient] Sending TestFrameworkEvent
+2026-11-26 16:55:50 - [32minfo[39m: [GrpcClient] TestFrameworkEvent request successful
+2026-11-26 16:55:51 - [32minfo[39m: [BrowserstackCLI] stop: CLI stop triggered
+2026-11-26 16:55:51 - [32minfo[39m: [GrpcClient] Stopping bin session
+2026-11-26 16:56:13 - [32minfo[39m: [GrpcClient] StopBinSession successful
+2026-11-26 16:56:13 - [32minfo[39m: stop: stopBinSession build_link=null hashed_id=null o11y_uuid=pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr
+2026-11-26 16:56:13 - [32minfo[39m: [BrowserstackCLI] Unconfiguring modules
+2026-11-26 16:56:13 - [32minfo[39m: [BrowserstackCLI] stop: channel closed
+2026-11-26 16:56:18 - [32minfo[39m: [BrowserstackCLI] stop: shutting down CLI
+2026-11-26 16:56:18 - [32minfo[39m: [BrowserstackCLI] stop: CLI process exited
+2026-11-26 16:56:18 - [32minfo[39m: Visit https://automation.browserstack.com/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr to view build report, insights, and many more debugging information all at one place!
+
+2026-11-26 16:56:18 - [31merror[39m: [BrowserstackCLI] CLI process exited with code null after ready — gRPC calls will fail
+2026-11-26 16:56:18 - [33mwarn[39m: Unable to show build URL, as build capability is not used
+2026-11-26 16:56:21 - [32minfo[39m: SDK run ended for id: f58ca02c-3e82-4e9f-aec9-746d2b0bc96b, testhub id: pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr
+2026-11-26 16:56:29 - [32minfo[39m: Deleting D:\CI_CD_DEMO\Playwright\OrangeHRM_BrowserStack\playwright-browserstack-sdk.config.ts
+2026-11-26 16:56:30 - [32minfo[39m: [BrowserstackCLI] stop: CLI is not running, skipping stop

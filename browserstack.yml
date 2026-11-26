@@ -1,0 +1,22 @@
+userName: ${BROWSERSTACK_USERNAME}
+accessKey: ${BROWSERSTACK_ACCESS_KEY}
+projectName: OrangeHRM Playwright TS
+buildName: OrangeHRM-POM-Parallel-Build-${GITHUB_RUN_NUMBER:-Local}
+buildIdentifier: '#${BUILD_NUMBER}'
+framework: playwright
+
+platforms:
+  - os: Windows
+    osVersion: 10
+    browserName: playwright-chromium
+    browserVersion: latest
+  - os: OS X
+    osVersion: Catalina
+    browserName: playwright-firefox
+    browserVersion: latest
+
+parallelsPerPlatform: 2
+browserstackLocal: false
+debug: true
+networkLogs: true
+consoleLogs: errors

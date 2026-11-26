@@ -1,0 +1,28 @@
+{
+  "name": "orangehrm_browserstack",
+  "version": "1.0.0",
+  "description": "Playwright TypeScript POM Framework for OrangeHRM with BrowserStack & GitHub Actions",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:ui": "npx playwright test --ui",
+    "test:bs": "npx browserstack-node-sdk playwright test",
+    "report": "npx playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "pom",
+    "browserstack",
+    "github-actions"
+  ],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "browserstack-node-sdk": "^1.80.3",
+    "dotenv": "^18.0.10",
+    "xlsx": "^0.18.5"
+  }
+}

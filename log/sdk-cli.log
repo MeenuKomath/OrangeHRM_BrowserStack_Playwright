@@ -1,0 +1,4901 @@
+2026-11-26T12:54:27.397Z CLI info [main]    Server listening on port: 5400
+2026-11-26T12:54:27.472Z CLI info    Config : {"name":"OrangeHRM E2E CI - BrowserStack Parallel","on":{"push":{"branches":["main"]},"pull_request":{"branches":["main"]},"workflow_dispatch":null},"jobs":{"e2e-browserstack":{"runs-on":"ubuntu-latest","timeout-minutes":30,"steps":[{"name":"Checkout repository","uses":"actions/checkout@v4"},{"name":"Setup Node.js","uses":"actions/setup-node@v4","with":{"node-version":"20","cache":"npm"}},{"name":"Install dependencies","run":"npm ci"},{"name":"Run Playwright POM Suite in Parallel on BrowserStack","env":{"BROWSERSTACK_USERNAME":"${{ secrets.BROWSERSTACK_USERNAME }}","BROWSERSTACK_ACCESS_KEY":"${{ secrets.BROWSERSTACK_ACCESS_KEY }}"},"run":"npm run test:bs"},{"name":"Upload Playwright HTML Report","if":"always()","uses":"actions/upload-artifact@v4","with":{"name":"playwright-html-report","path":"playwright-report/","retention-days":14}}]}}}
+2026-11-26T12:54:27.477Z CLI info    Should start debug utility: undefined
+2026-11-26T12:54:27.480Z CLI info [testhub:module]   [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Starting testhub from 21236:0
+2026-11-26T12:54:27.485Z CLI info   [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://sdk.browserstack.com
+2026-11-26T12:54:27.492Z CLI info   [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making GET request to https://hub.browserstack.com
+2026-11-26T12:54:28.119Z CLI info   [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making GET request to https://hub-aps.browserstack.com
+2026-11-26T12:54:28.121Z CLI info   [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making GET request to https://hub-euw.browserstack.com
+2026-11-26T12:54:28.123Z CLI info   [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making GET request to https://hub-apse.browserstack.com
+2026-11-26T12:54:29.610Z CLI info [testhub:module]   [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  startBuild: response=pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr
+2026-11-26T12:54:29.618Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://api.browserstack.com
+2026-11-26T12:54:38.351Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'TestRunStarted',
+  logs: [],
+  test_run: {
+    type: 'test',
+    framework: 'Playwright',
+    uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+    name: 'authenticate as Admin',
+    body: {
+      lang: 'javascript',
+      code: 'async ({\n' +
+        '  page,\n' +
+        '  homePage\n' +
+        '}) => {\n' +
+        '  await homePage.navigateToLogin();\n' +
+        '  await (0, _pomFixtures.expect)(homePage.usernameInput).toBeVisible({\n' +
+        '    timeout: 20000\n' +
+        '  });\n' +
+        '  await homePage.login(process.env.ADMIN_USERNAME, process.env.ADMIN_PASSWORD);\n' +
+        '  await (0, _pomFixtures.expect)(homePage.dashboardHeading).toBeVisible({\n' +
+        '    timeout: 20000\n' +
+        '  });\n' +
+        '  await page.context().storageState({\n' +
+        '    path: authFile\n' +
+        '  });\n' +
+        '}'
+    },
+    identifier: 'authenticate as Admin',
+    scope: 'authenticate as Admin',
+    scopes: [],
+    custom_metadata: undefined,
+    meta: {},
+    file_name: 'tests\\auth.setup.spec.ts',
+    vc_filepath: '',
+    location: 'tests\\auth.setup.spec.ts',
+    result: 'pending',
+    duration_in_ms: null,
+    started_at: '2026-11-26T12:54:38.320Z',
+    failure: undefined,
+    failure_type: undefined,
+    failure_reason: null,
+    retry_of: null,
+    tags: [],
+    customRerunParam: { rerun_name: ' setup auth.setup.spec.ts authenticate as Admin' },
+    hooks: [],
+    product_map: {
+      observability: true,
+      accessibility: false,
+      percy: false,
+      automate: true,
+      app_automate: false,
+      lts: false
+    }
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:54:39.653Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Processing batch event [
+  {
+    event_type: 'TestRunStarted',
+    logs: [],
+    test_run: {
+      type: 'test',
+      framework: 'Playwright',
+      uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+      name: 'authenticate as Admin',
+      body: {
+        lang: 'javascript',
+        code: 'async ({\n' +
+          '  page,\n' +
+          '  homePage\n' +
+          '}) => {\n' +
+          '  await homePage.navigateToLogin();\n' +
+          '  await (0, _pomFixtures.expect)(homePage.usernameInput).toBeVisible({\n' +
+          '    timeout: 20000\n' +
+          '  });\n' +
+          '  await homePage.login(process.env.ADMIN_USERNAME, process.env.ADMIN_PASSWORD);\n' +
+          '  await (0, _pomFixtures.expect)(homePage.dashboardHeading).toBeVisible({\n' +
+          '    timeout: 20000\n' +
+          '  });\n' +
+          '  await page.context().storageState({\n' +
+          '    path: authFile\n' +
+          '  });\n' +
+          '}'
+      },
+      identifier: 'authenticate as Admin',
+      scope: 'authenticate as Admin',
+      scopes: [],
+      custom_metadata: undefined,
+      meta: {},
+      file_name: 'tests\\auth.setup.spec.ts',
+      vc_filepath: '',
+      location: 'tests\\auth.setup.spec.ts',
+      result: 'pending',
+      duration_in_ms: null,
+      started_at: '2026-11-26T12:54:38.320Z',
+      failure: undefined,
+      failure_type: undefined,
+      failure_reason: null,
+      retry_of: null,
+      tags: [],
+      customRerunParam: { rerun_name: ' setup auth.setup.spec.ts authenticate as Admin' },
+      hooks: [],
+      product_map: {
+        observability: true,
+        accessibility: false,
+        percy: false,
+        automate: true,
+        app_automate: false,
+        lts: false
+      }
+    }
+  }
+] to 21236:0
+2026-11-26T12:54:39.655Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:54:40.948Z CLI error [sdk:service]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Error occured in DriverInit 2bb15604-ea3d-4e00-80a7-c0c5246c0a4b: Cannot convert undefined or null to object
+2026-11-26T12:54:42.130Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'CBTSessionCreated',
+  test_run: {
+    uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+    integrations: { browserstack: [Object] }
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:54:43.673Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Processing batch event [
+  {
+    event_type: 'CBTSessionCreated',
+    test_run: {
+      uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+      integrations: {
+        browserstack: {
+          product: 'automate',
+          session_id: undefined,
+          capabilities: {
+            cloudProvider: 'local_grid',
+            browser: 'playwright-chromium',
+            browser_version: '159.0.8154.6',
+            platform: 'Windows',
+            platform_version: '11',
+            product: null,
+            capabilities: {}
+          },
+          platform: 'Windows',
+          platform_version: '11',
+          browser: 'playwright-chromium',
+          browser_version: '159.0.8154.6'
+        }
+      }
+    }
+  }
+] to 21236:0
+2026-11-26T12:54:43.674Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:54:58.730Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'CBTSessionCreated',
+  test_run: {
+    uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+    integrations: { browserstack: [Object] }
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:54:58.830Z CLI info [TEST REPORTING AND ANALYTICS:node]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  uploadAttachmentEvents: attachmentEvents=[{"testFrameworkName":"Playwright","testFrameworkVersion":"1.65.1","testFrameworkState":"TEST","timestamp":"2026-11-26T12:54:58.680Z","uuid":"3947fe58-4aab-5cb0-af93-226a9668a080","kind":"TEST_ATTACHMENT","level":"TestLevel","fileName":"video.webm","fileSize":{"low":299909,"high":0,"unsigned":false},"filePath":"D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\test-results\\auth.setup-authenticate-as-Admin-setup\\video.webm","attachmentType":"MANUAL_UPLOAD","test_run_uuid":"3947fe58-4aab-5cb0-af93-226a9668a080"}]
+2026-11-26T12:54:58.831Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'LogCreated',
+  logs: [
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:54:42.157Z',
+      uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+      kind: 'TEST_STEP',
+      message: 'Navigate',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 11360,
+      test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:54:53.523Z',
+      uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1398,
+      test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:54:54.924Z',
+      uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+      kind: 'TEST_STEP',
+      message: 'Fill "admin"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 33,
+      test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:54:54.958Z',
+      uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+      kind: 'TEST_STEP',
+      message: 'Fill "admin123"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 14,
+      test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:54:54.974Z',
+      uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1922,
+      test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:54:56.897Z',
+      uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 924,
+      test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080'
+    }
+  ]
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/logs/batch)
+2026-11-26T12:54:58.831Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:54:58.834Z CLI info [TEST REPORTING AND ANALYTICS:node]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  uploadAttachmentEvents: transformedEvents=[{"kind":"TEST_ATTACHMENT","filePath":"D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\test-results\\auth.setup-authenticate-as-Admin-setup\\video.webm","timestamp":"2026-11-26T12:54:58.680Z","fileName":"video.webm","fileSize":299909,"attachmentType":"MANUAL_UPLOAD","test_run_uuid":"3947fe58-4aab-5cb0-af93-226a9668a080"}]
+2026-11-26T12:54:58.834Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:54:58.857Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'TestRunFinished',
+  logs: [
+    {
+      kind: 'TEST_ATTACHMENT',
+      filePath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\test-results\\auth.setup-authenticate-as-Admin-setup\\video.webm',
+      timestamp: '2026-11-26T12:54:58.680Z',
+      test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+      file_size: 299909,
+      file_name: 'video.webm',
+      attachment_type: 'MANUAL_UPLOAD'
+    }
+  ],
+  test_run: {
+    type: 'test',
+    framework: 'Playwright',
+    uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+    name: 'authenticate as Admin',
+    body: {
+      lang: 'javascript',
+      code: 'async ({\n' +
+        '  page,\n' +
+        '  homePage\n' +
+        '}) => {\n' +
+        '  await homePage.navigateToLogin();\n' +
+        '  await (0, _pomFixtures.expect)(homePage.usernameInput).toBeVisible({\n' +
+        '    timeout: 20000\n' +
+        '  });\n' +
+        '  await homePage.login(process.env.ADMIN_USERNAME, process.env.ADMIN_PASSWORD);\n' +
+        '  await (0, _pomFixtures.expect)(homePage.dashboardHeading).toBeVisible({\n' +
+        '    timeout: 20000\n' +
+        '  });\n' +
+        '  await page.context().storageState({\n' +
+        '    path: authFile\n' +
+        '  });\n' +
+        '}'
+    },
+    identifier: 'authenticate as Admin',
+    scope: 'authenticate as Admin',
+    scopes: [],
+    custom_metadata: {},
+    meta: { steps: [] },
+    file_name: 'tests\\auth.setup.spec.ts',
+    vc_filepath: '',
+    location: 'tests\\auth.setup.spec.ts',
+    result: 'passed',
+    duration_in_ms: 20432,
+    started_at: '2026-11-26T12:54:38.320Z',
+    finished_at: '2026-11-26T12:54:58.752Z',
+    failure: null,
+    failure_type: undefined,
+    failure_reason: null,
+    retry_of: null,
+    tags: [],
+    customRerunParam: { rerun_name: ' setup auth.setup.spec.ts authenticate as Admin' },
+    hooks: [],
+    product_map: {
+      observability: true,
+      accessibility: false,
+      percy: false,
+      automate: true,
+      app_automate: false,
+      lts: false
+    },
+    integrations: { browserstack: [Object] }
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:54:59.735Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Processing batch event [
+  {
+    event_type: 'CBTSessionCreated',
+    test_run: {
+      uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+      integrations: {
+        browserstack: {
+          product: 'automate',
+          session_id: undefined,
+          capabilities: {
+            cloudProvider: 'local_grid',
+            browser: 'playwright-chromium',
+            browser_version: '159.0.8154.6',
+            platform: 'Windows',
+            platform_version: '11',
+            product: null,
+            capabilities: {}
+          },
+          platform: 'Windows',
+          platform_version: '11',
+          browser: 'playwright-chromium',
+          browser_version: '159.0.8154.6'
+        }
+      }
+    }
+  },
+  {
+    event_type: 'TestRunFinished',
+    logs: [
+      {
+        kind: 'TEST_ATTACHMENT',
+        filePath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\test-results\\auth.setup-authenticate-as-Admin-setup\\video.webm',
+        timestamp: '2026-11-26T12:54:58.680Z',
+        test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+        file_size: 299909,
+        file_name: 'video.webm',
+        attachment_type: 'MANUAL_UPLOAD'
+      }
+    ],
+    test_run: {
+      type: 'test',
+      framework: 'Playwright',
+      uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+      name: 'authenticate as Admin',
+      body: {
+        lang: 'javascript',
+        code: 'async ({\n' +
+          '  page,\n' +
+          '  homePage\n' +
+          '}) => {\n' +
+          '  await homePage.navigateToLogin();\n' +
+          '  await (0, _pomFixtures.expect)(homePage.usernameInput).toBeVisible({\n' +
+          '    timeout: 20000\n' +
+          '  });\n' +
+          '  await homePage.login(process.env.ADMIN_USERNAME, process.env.ADMIN_PASSWORD);\n' +
+          '  await (0, _pomFixtures.expect)(homePage.dashboardHeading).toBeVisible({\n' +
+          '    timeout: 20000\n' +
+          '  });\n' +
+          '  await page.context().storageState({\n' +
+          '    path: authFile\n' +
+          '  });\n' +
+          '}'
+      },
+      identifier: 'authenticate as Admin',
+      scope: 'authenticate as Admin',
+      scopes: [],
+      custom_metadata: {},
+      meta: { steps: [] },
+      file_name: 'tests\\auth.setup.spec.ts',
+      vc_filepath: '',
+      location: 'tests\\auth.setup.spec.ts',
+      result: 'passed',
+      duration_in_ms: 20432,
+      started_at: '2026-11-26T12:54:38.320Z',
+      finished_at: '2026-11-26T12:54:58.752Z',
+      failure: null,
+      failure_type: undefined,
+      failure_reason: null,
+      retry_of: null,
+      tags: [],
+      customRerunParam: { rerun_name: ' setup auth.setup.spec.ts authenticate as Admin' },
+      hooks: [],
+      product_map: {
+        observability: true,
+        accessibility: false,
+        percy: false,
+        automate: true,
+        app_automate: false,
+        lts: false
+      },
+      integrations: {
+        browserstack: {
+          product: 'automate',
+          capabilities: {
+            cloudProvider: 'local_grid',
+            browser: 'playwright-chromium',
+            browser_version: '159.0.8154.6',
+            platform: 'Windows',
+            platform_version: '11',
+            product: null,
+            capabilities: {}
+          },
+          platform: 'Windows',
+          platform_version: '11',
+          browser: 'playwright-chromium',
+          browser_version: '159.0.8154.6'
+        }
+      }
+    }
+  }
+] to 21236:0
+2026-11-26T12:54:59.736Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:01.315Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'TestRunStarted',
+  logs: [],
+  test_run: {
+    type: 'test',
+    framework: 'Playwright',
+    uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+    name: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+    body: {
+      lang: 'javascript',
+      code: 'async ({\n' +
+        '      pimPage,\n' +
+        '      adminPage,\n' +
+        '      leavePage\n' +
+        '    }) => {\n' +
+        '      const uniqueId = `${Math.floor(10000 + Math.random() * 90000)}`;\n' +
+        '      const lastName = `${emp.LastName}${uniqueId}`;\n' +
+        '      const fullName = `${emp.FirstName} ${lastName}`;\n' +
+        '      const username = `${emp.UserName}_${uniqueId}`;\n' +
+        '      const leaveDate = formatLeaveDate(leave.LeaveDate, index);\n' +
+        '      _logger.Logger.info(`Starting Lifecycle [${index + 1}] -> Employee: "${emp.FirstName} ${emp.LastName}" | ID: ${uniqueId} | Role: ${emp.UserRole} | Username: ${username} | Leave: "${leave.LeaveType}" on ${leaveDate}`);\n' +
+        "      await _pomFixtures.test.step('1. PIM Module: Onboard employee from Excel data', async () => {\n" +
+        "        _logger.Logger.step('1. PIM Module: Employee Onboarding');\n" +
+        '        await pimPage.navigateToPim();\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+        '        await pimPage.openAddEmployeeForm();\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.addEmployeeHeading).toBeVisible();\n' +
+        '        await pimPage.onboardEmployee(emp.FirstName, lastName, uniqueId);\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Saved'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Employee "${emp.FirstName} ${emp.LastName}" (ID: ${uniqueId}) onboarded successfully.`);\n' +
+        '      });\n' +
+        "      await _pomFixtures.test.step('2. Admin Module: Assign RBAC role & verify user', async () => {\n" +
+        "        _logger.Logger.step('2. Admin Module: RBAC User Creation');\n" +
+        '        await adminPage.navigateToAdmin();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+        '        await adminPage.openAddUserForm();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.addUserHeading).toBeVisible();\n' +
+        '        await adminPage.createSystemUser(emp.UserRole, fullName, username, emp.Password);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Saved'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        await adminPage.searchSystemUser(username);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toContainText(emp.UserRole);\n' +
+        '        _logger.Logger.info(`Verified system user "${username}" with role "${emp.UserRole}" in Admin table.`);\n' +
+        '      });\n' +
+        "      await _pomFixtures.test.step('3. Leave Module: Assign leave from CSV data', async () => {\n" +
+        "        _logger.Logger.step('3. Leave Module: Leave Assignment');\n" +
+        '        await leavePage.navigateToLeave();\n' +
+        '        await (0, _pomFixtures.expect)(leavePage.leaveHeading).toBeVisible();\n' +
+        '        await leavePage.openAssignLeaveTab();\n' +
+        '        await (0, _pomFixtures.expect)(leavePage.assignLeaveHeading).toBeVisible();\n' +
+        '        await leavePage.assignLeaveToEmployee(fullName, leave.LeaveType, leaveDate);\n' +
+        '        await (0, _pomFixtures.expect)(leavePage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Saved'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Assigned "${leave.LeaveType}" to "${fullName}" for date ${leaveDate}.`);\n' +
+        '      });\n' +
+        "      await _pomFixtures.test.step('4. Cleanup: Delete system user & employee record', async () => {\n" +
+        "        _logger.Logger.step('4. Cleanup: Teardown Test Data');\n" +
+        '        await adminPage.navigateToAdmin();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+        '        await adminPage.searchSystemUser(username);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+        '        await adminPage.deleteSystemUser(username);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Deleted'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Deleted system user "${username}".`);\n' +
+        '        await pimPage.navigateToPim();\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+        '        await pimPage.searchEmployeeById(uniqueId);\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.employeeRowById(uniqueId)).toBeVisible();\n' +
+        '        await pimPage.deleteEmployeeById(uniqueId);\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Deleted'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Deleted employee record "${fullName}" (ID: ${uniqueId}). Cleanup complete.`);\n' +
+        '      });\n' +
+        '    }'
+    },
+    identifier: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+    scope: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+    scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+    custom_metadata: undefined,
+    meta: {},
+    file_name: 'tests\\employee.spec.ts',
+    vc_filepath: '',
+    location: 'tests\\employee.spec.ts',
+    result: 'pending',
+    duration_in_ms: null,
+    started_at: '2026-11-26T12:55:01.280Z',
+    failure: undefined,
+    failure_type: undefined,
+    failure_reason: null,
+    retry_of: null,
+    tags: [],
+    customRerunParam: {
+      rerun_name: ' chromium employee.spec.ts OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) Lifecycle [2]: Priya (ESS) - CAN - FMLA'
+    },
+    hooks: [],
+    product_map: {
+      observability: true,
+      accessibility: false,
+      percy: false,
+      automate: true,
+      app_automate: false,
+      lts: false
+    }
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:55:01.318Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'TestRunStarted',
+  logs: [],
+  test_run: {
+    type: 'test',
+    framework: 'Playwright',
+    uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+    name: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+    body: {
+      lang: 'javascript',
+      code: 'async ({\n' +
+        '      pimPage,\n' +
+        '      adminPage,\n' +
+        '      leavePage\n' +
+        '    }) => {\n' +
+        '      const uniqueId = `${Math.floor(10000 + Math.random() * 90000)}`;\n' +
+        '      const lastName = `${emp.LastName}${uniqueId}`;\n' +
+        '      const fullName = `${emp.FirstName} ${lastName}`;\n' +
+        '      const username = `${emp.UserName}_${uniqueId}`;\n' +
+        '      const leaveDate = formatLeaveDate(leave.LeaveDate, index);\n' +
+        '      _logger.Logger.info(`Starting Lifecycle [${index + 1}] -> Employee: "${emp.FirstName} ${emp.LastName}" | ID: ${uniqueId} | Role: ${emp.UserRole} | Username: ${username} | Leave: "${leave.LeaveType}" on ${leaveDate}`);\n' +
+        "      await _pomFixtures.test.step('1. PIM Module: Onboard employee from Excel data', async () => {\n" +
+        "        _logger.Logger.step('1. PIM Module: Employee Onboarding');\n" +
+        '        await pimPage.navigateToPim();\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+        '        await pimPage.openAddEmployeeForm();\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.addEmployeeHeading).toBeVisible();\n' +
+        '        await pimPage.onboardEmployee(emp.FirstName, lastName, uniqueId);\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Saved'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Employee "${emp.FirstName} ${emp.LastName}" (ID: ${uniqueId}) onboarded successfully.`);\n' +
+        '      });\n' +
+        "      await _pomFixtures.test.step('2. Admin Module: Assign RBAC role & verify user', async () => {\n" +
+        "        _logger.Logger.step('2. Admin Module: RBAC User Creation');\n" +
+        '        await adminPage.navigateToAdmin();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+        '        await adminPage.openAddUserForm();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.addUserHeading).toBeVisible();\n' +
+        '        await adminPage.createSystemUser(emp.UserRole, fullName, username, emp.Password);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Saved'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        await adminPage.searchSystemUser(username);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toContainText(emp.UserRole);\n' +
+        '        _logger.Logger.info(`Verified system user "${username}" with role "${emp.UserRole}" in Admin table.`);\n' +
+        '      });\n' +
+        "      await _pomFixtures.test.step('3. Leave Module: Assign leave from CSV data', async () => {\n" +
+        "        _logger.Logger.step('3. Leave Module: Leave Assignment');\n" +
+        '        await leavePage.navigateToLeave();\n' +
+        '        await (0, _pomFixtures.expect)(leavePage.leaveHeading).toBeVisible();\n' +
+        '        await leavePage.openAssignLeaveTab();\n' +
+        '        await (0, _pomFixtures.expect)(leavePage.assignLeaveHeading).toBeVisible();\n' +
+        '        await leavePage.assignLeaveToEmployee(fullName, leave.LeaveType, leaveDate);\n' +
+        '        await (0, _pomFixtures.expect)(leavePage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Saved'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Assigned "${leave.LeaveType}" to "${fullName}" for date ${leaveDate}.`);\n' +
+        '      });\n' +
+        "      await _pomFixtures.test.step('4. Cleanup: Delete system user & employee record', async () => {\n" +
+        "        _logger.Logger.step('4. Cleanup: Teardown Test Data');\n" +
+        '        await adminPage.navigateToAdmin();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+        '        await adminPage.searchSystemUser(username);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+        '        await adminPage.deleteSystemUser(username);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Deleted'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Deleted system user "${username}".`);\n' +
+        '        await pimPage.navigateToPim();\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+        '        await pimPage.searchEmployeeById(uniqueId);\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.employeeRowById(uniqueId)).toBeVisible();\n' +
+        '        await pimPage.deleteEmployeeById(uniqueId);\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Deleted'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Deleted employee record "${fullName}" (ID: ${uniqueId}). Cleanup complete.`);\n' +
+        '      });\n' +
+        '    }'
+    },
+    identifier: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+    scope: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+    scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+    custom_metadata: undefined,
+    meta: {},
+    file_name: 'tests\\employee.spec.ts',
+    vc_filepath: '',
+    location: 'tests\\employee.spec.ts',
+    result: 'pending',
+    duration_in_ms: null,
+    started_at: '2026-11-26T12:55:01.283Z',
+    failure: undefined,
+    failure_type: undefined,
+    failure_reason: null,
+    retry_of: null,
+    tags: [],
+    customRerunParam: {
+      rerun_name: ' chromium employee.spec.ts OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) Lifecycle [1]: Meenu (Admin) - CAN - Matternity'
+    },
+    hooks: [],
+    product_map: {
+      observability: true,
+      accessibility: false,
+      percy: false,
+      automate: true,
+      app_automate: false,
+      lts: false
+    }
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:55:01.337Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'HookRunStarted',
+  hook_run: {
+    type: 'hook',
+    hook_type: 'BEFORE_EACH',
+    framework: 'Playwright',
+    uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+    name: 'beforeEach hook',
+    result: 'pending',
+    test_run_id: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+    body: { lang: 'node', code: null },
+    scope: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+    custom_metadata: {},
+    tags: [],
+    scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+    file_name: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+    location: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+    vc_filepath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+    started_at: '2026-11-26T12:55:01.323Z'
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:55:01.339Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'HookRunStarted',
+  hook_run: {
+    type: 'hook',
+    hook_type: 'BEFORE_EACH',
+    framework: 'Playwright',
+    uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+    name: 'beforeEach hook',
+    result: 'pending',
+    test_run_id: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+    body: { lang: 'node', code: null },
+    scope: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+    custom_metadata: {},
+    tags: [],
+    scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+    file_name: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+    location: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+    vc_filepath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+    started_at: '2026-11-26T12:55:01.326Z'
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:55:01.737Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Processing batch event [
+  {
+    event_type: 'TestRunStarted',
+    logs: [],
+    test_run: {
+      type: 'test',
+      framework: 'Playwright',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      name: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+      body: {
+        lang: 'javascript',
+        code: 'async ({\n' +
+          '      pimPage,\n' +
+          '      adminPage,\n' +
+          '      leavePage\n' +
+          '    }) => {\n' +
+          '      const uniqueId = `${Math.floor(10000 + Math.random() * 90000)}`;\n' +
+          '      const lastName = `${emp.LastName}${uniqueId}`;\n' +
+          '      const fullName = `${emp.FirstName} ${lastName}`;\n' +
+          '      const username = `${emp.UserName}_${uniqueId}`;\n' +
+          '      const leaveDate = formatLeaveDate(leave.LeaveDate, index);\n' +
+          '      _logger.Logger.info(`Starting Lifecycle [${index + 1}] -> Employee: "${emp.FirstName} ${emp.LastName}" | ID: ${uniqueId} | Role: ${emp.UserRole} | Username: ${username} | Leave: "${leave.LeaveType}" on ${leaveDate}`);\n' +
+          "      await _pomFixtures.test.step('1. PIM Module: Onboard employee from Excel data', async () => {\n" +
+          "        _logger.Logger.step('1. PIM Module: Employee Onboarding');\n" +
+          '        await pimPage.navigateToPim();\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+          '        await pimPage.openAddEmployeeForm();\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.addEmployeeHeading).toBeVisible();\n' +
+          '        await pimPage.onboardEmployee(emp.FirstName, lastName, uniqueId);\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Saved'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        _logger.Logger.info(`Employee "${emp.FirstName} ${emp.LastName}" (ID: ${uniqueId}) onboarded successfully.`);\n' +
+          '      });\n' +
+          "      await _pomFixtures.test.step('2. Admin Module: Assign RBAC role & verify user', async () => {\n" +
+          "        _logger.Logger.step('2. Admin Module: RBAC User Creation');\n" +
+          '        await adminPage.navigateToAdmin();\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+          '        await adminPage.openAddUserForm();\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.addUserHeading).toBeVisible();\n' +
+          '        await adminPage.createSystemUser(emp.UserRole, fullName, username, emp.Password);\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Saved'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        await adminPage.searchSystemUser(username);\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toContainText(emp.UserRole);\n' +
+          '        _logger.Logger.info(`Verified system user "${username}" with role "${emp.UserRole}" in Admin table.`);\n' +
+          '      });\n' +
+          "      await _pomFixtures.test.step('3. Leave Module: Assign leave from CSV data', async () => {\n" +
+          "        _logger.Logger.step('3. Leave Module: Leave Assignment');\n" +
+          '        await leavePage.navigateToLeave();\n' +
+          '        await (0, _pomFixtures.expect)(leavePage.leaveHeading).toBeVisible();\n' +
+          '        await leavePage.openAssignLeaveTab();\n' +
+          '        await (0, _pomFixtures.expect)(leavePage.assignLeaveHeading).toBeVisible();\n' +
+          '        await leavePage.assignLeaveToEmployee(fullName, leave.LeaveType, leaveDate);\n' +
+          '        await (0, _pomFixtures.expect)(leavePage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Saved'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        _logger.Logger.info(`Assigned "${leave.LeaveType}" to "${fullName}" for date ${leaveDate}.`);\n' +
+          '      });\n' +
+          "      await _pomFixtures.test.step('4. Cleanup: Delete system user & employee record', async () => {\n" +
+          "        _logger.Logger.step('4. Cleanup: Teardown Test Data');\n" +
+          '        await adminPage.navigateToAdmin();\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+          '        await adminPage.searchSystemUser(username);\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+          '        await adminPage.deleteSystemUser(username);\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Deleted'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        _logger.Logger.info(`Deleted system user "${username}".`);\n' +
+          '        await pimPage.navigateToPim();\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+          '        await pimPage.searchEmployeeById(uniqueId);\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.employeeRowById(uniqueId)).toBeVisible();\n' +
+          '        await pimPage.deleteEmployeeById(uniqueId);\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Deleted'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        _logger.Logger.info(`Deleted employee record "${fullName}" (ID: ${uniqueId}). Cleanup complete.`);\n' +
+          '      });\n' +
+          '    }'
+      },
+      identifier: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+      scope: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+      scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+      custom_metadata: undefined,
+      meta: {},
+      file_name: 'tests\\employee.spec.ts',
+      vc_filepath: '',
+      location: 'tests\\employee.spec.ts',
+      result: 'pending',
+      duration_in_ms: null,
+      started_at: '2026-11-26T12:55:01.280Z',
+      failure: undefined,
+      failure_type: undefined,
+      failure_reason: null,
+      retry_of: null,
+      tags: [],
+      customRerunParam: {
+        rerun_name: ' chromium employee.spec.ts OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) Lifecycle [2]: Priya (ESS) - CAN - FMLA'
+      },
+      hooks: [],
+      product_map: {
+        observability: true,
+        accessibility: false,
+        percy: false,
+        automate: true,
+        app_automate: false,
+        lts: false
+      }
+    }
+  },
+  {
+    event_type: 'TestRunStarted',
+    logs: [],
+    test_run: {
+      type: 'test',
+      framework: 'Playwright',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      name: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+      body: {
+        lang: 'javascript',
+        code: 'async ({\n' +
+          '      pimPage,\n' +
+          '      adminPage,\n' +
+          '      leavePage\n' +
+          '    }) => {\n' +
+          '      const uniqueId = `${Math.floor(10000 + Math.random() * 90000)}`;\n' +
+          '      const lastName = `${emp.LastName}${uniqueId}`;\n' +
+          '      const fullName = `${emp.FirstName} ${lastName}`;\n' +
+          '      const username = `${emp.UserName}_${uniqueId}`;\n' +
+          '      const leaveDate = formatLeaveDate(leave.LeaveDate, index);\n' +
+          '      _logger.Logger.info(`Starting Lifecycle [${index + 1}] -> Employee: "${emp.FirstName} ${emp.LastName}" | ID: ${uniqueId} | Role: ${emp.UserRole} | Username: ${username} | Leave: "${leave.LeaveType}" on ${leaveDate}`);\n' +
+          "      await _pomFixtures.test.step('1. PIM Module: Onboard employee from Excel data', async () => {\n" +
+          "        _logger.Logger.step('1. PIM Module: Employee Onboarding');\n" +
+          '        await pimPage.navigateToPim();\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+          '        await pimPage.openAddEmployeeForm();\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.addEmployeeHeading).toBeVisible();\n' +
+          '        await pimPage.onboardEmployee(emp.FirstName, lastName, uniqueId);\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Saved'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        _logger.Logger.info(`Employee "${emp.FirstName} ${emp.LastName}" (ID: ${uniqueId}) onboarded successfully.`);\n' +
+          '      });\n' +
+          "      await _pomFixtures.test.step('2. Admin Module: Assign RBAC role & verify user', async () => {\n" +
+          "        _logger.Logger.step('2. Admin Module: RBAC User Creation');\n" +
+          '        await adminPage.navigateToAdmin();\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+          '        await adminPage.openAddUserForm();\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.addUserHeading).toBeVisible();\n' +
+          '        await adminPage.createSystemUser(emp.UserRole, fullName, username, emp.Password);\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Saved'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        await adminPage.searchSystemUser(username);\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toContainText(emp.UserRole);\n' +
+          '        _logger.Logger.info(`Verified system user "${username}" with role "${emp.UserRole}" in Admin table.`);\n' +
+          '      });\n' +
+          "      await _pomFixtures.test.step('3. Leave Module: Assign leave from CSV data', async () => {\n" +
+          "        _logger.Logger.step('3. Leave Module: Leave Assignment');\n" +
+          '        await leavePage.navigateToLeave();\n' +
+          '        await (0, _pomFixtures.expect)(leavePage.leaveHeading).toBeVisible();\n' +
+          '        await leavePage.openAssignLeaveTab();\n' +
+          '        await (0, _pomFixtures.expect)(leavePage.assignLeaveHeading).toBeVisible();\n' +
+          '        await leavePage.assignLeaveToEmployee(fullName, leave.LeaveType, leaveDate);\n' +
+          '        await (0, _pomFixtures.expect)(leavePage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Saved'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        _logger.Logger.info(`Assigned "${leave.LeaveType}" to "${fullName}" for date ${leaveDate}.`);\n' +
+          '      });\n' +
+          "      await _pomFixtures.test.step('4. Cleanup: Delete system user & employee record', async () => {\n" +
+          "        _logger.Logger.step('4. Cleanup: Teardown Test Data');\n" +
+          '        await adminPage.navigateToAdmin();\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+          '        await adminPage.searchSystemUser(username);\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+          '        await adminPage.deleteSystemUser(username);\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Deleted'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        _logger.Logger.info(`Deleted system user "${username}".`);\n' +
+          '        await pimPage.navigateToPim();\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+          '        await pimPage.searchEmployeeById(uniqueId);\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.employeeRowById(uniqueId)).toBeVisible();\n' +
+          '        await pimPage.deleteEmployeeById(uniqueId);\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Deleted'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        _logger.Logger.info(`Deleted employee record "${fullName}" (ID: ${uniqueId}). Cleanup complete.`);\n' +
+          '      });\n' +
+          '    }'
+      },
+      identifier: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+      scope: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+      scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+      custom_metadata: undefined,
+      meta: {},
+      file_name: 'tests\\employee.spec.ts',
+      vc_filepath: '',
+      location: 'tests\\employee.spec.ts',
+      result: 'pending',
+      duration_in_ms: null,
+      started_at: '2026-11-26T12:55:01.283Z',
+      failure: undefined,
+      failure_type: undefined,
+      failure_reason: null,
+      retry_of: null,
+      tags: [],
+      customRerunParam: {
+        rerun_name: ' chromium employee.spec.ts OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) Lifecycle [1]: Meenu (Admin) - CAN - Matternity'
+      },
+      hooks: [],
+      product_map: {
+        observability: true,
+        accessibility: false,
+        percy: false,
+        automate: true,
+        app_automate: false,
+        lts: false
+      }
+    }
+  },
+  {
+    event_type: 'HookRunStarted',
+    hook_run: {
+      type: 'hook',
+      hook_type: 'BEFORE_EACH',
+      framework: 'Playwright',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      name: 'beforeEach hook',
+      result: 'pending',
+      test_run_id: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      body: { lang: 'node', code: null },
+      scope: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+      custom_metadata: {},
+      tags: [],
+      scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+      file_name: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+      location: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+      vc_filepath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+      started_at: '2026-11-26T12:55:01.323Z'
+    }
+  },
+  {
+    event_type: 'HookRunStarted',
+    hook_run: {
+      type: 'hook',
+      hook_type: 'BEFORE_EACH',
+      framework: 'Playwright',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      name: 'beforeEach hook',
+      result: 'pending',
+      test_run_id: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      body: { lang: 'node', code: null },
+      scope: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+      custom_metadata: {},
+      tags: [],
+      scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+      file_name: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+      location: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+      vc_filepath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+      started_at: '2026-11-26T12:55:01.326Z'
+    }
+  }
+] to 21236:0
+2026-11-26T12:55:01.739Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:02.262Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Processing batch event [
+  {
+    event_type: 'LogCreated',
+    logs: [
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'TEST',
+        timestamp: '2026-11-26T12:54:42.157Z',
+        uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+        kind: 'TEST_STEP',
+        message: 'Navigate',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 11360,
+        test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'TEST',
+        timestamp: '2026-11-26T12:54:53.523Z',
+        uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+        kind: 'TEST_STEP',
+        message: 'Expect "toBeVisible"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 1398,
+        test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'TEST',
+        timestamp: '2026-11-26T12:54:54.924Z',
+        uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+        kind: 'TEST_STEP',
+        message: 'Fill "admin"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 33,
+        test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'TEST',
+        timestamp: '2026-11-26T12:54:54.958Z',
+        uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+        kind: 'TEST_STEP',
+        message: 'Fill "admin123"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 14,
+        test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'TEST',
+        timestamp: '2026-11-26T12:54:54.974Z',
+        uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+        kind: 'TEST_STEP',
+        message: 'Click',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 1922,
+        test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'TEST',
+        timestamp: '2026-11-26T12:54:56.897Z',
+        uuid: '3947fe58-4aab-5cb0-af93-226a9668a080',
+        kind: 'TEST_STEP',
+        message: 'Expect "toBeVisible"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 924,
+        test_run_uuid: '3947fe58-4aab-5cb0-af93-226a9668a080'
+      }
+    ]
+  }
+] to 21236:0
+2026-11-26T12:55:02.262Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:02.365Z CLI error [sdk:service]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Error occured in DriverInit 2bb15604-ea3d-4e00-80a7-c0c5246c0a4b: Cannot convert undefined or null to object
+2026-11-26T12:55:02.380Z CLI error [sdk:service]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Error occured in DriverInit 2bb15604-ea3d-4e00-80a7-c0c5246c0a4b: Cannot convert undefined or null to object
+2026-11-26T12:55:03.321Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'CBTSessionCreated',
+  test_run: {
+    uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+    integrations: { browserstack: [Object] }
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:55:03.322Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'CBTSessionCreated',
+  test_run: {
+    uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+    integrations: { browserstack: [Object] }
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:55:03.748Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Processing batch event [
+  {
+    event_type: 'CBTSessionCreated',
+    test_run: {
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      integrations: {
+        browserstack: {
+          product: 'automate',
+          session_id: undefined,
+          capabilities: {
+            cloudProvider: 'local_grid',
+            browser: 'playwright-chromium',
+            browser_version: '159.0.8154.6',
+            platform: 'Windows',
+            platform_version: '11',
+            product: null,
+            capabilities: {}
+          },
+          platform: 'Windows',
+          platform_version: '11',
+          browser: 'playwright-chromium',
+          browser_version: '159.0.8154.6'
+        }
+      }
+    }
+  },
+  {
+    event_type: 'CBTSessionCreated',
+    test_run: {
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      integrations: {
+        browserstack: {
+          product: 'automate',
+          session_id: undefined,
+          capabilities: {
+            cloudProvider: 'local_grid',
+            browser: 'playwright-chromium',
+            browser_version: '159.0.8154.6',
+            platform: 'Windows',
+            platform_version: '11',
+            product: null,
+            capabilities: {}
+          },
+          platform: 'Windows',
+          platform_version: '11',
+          browser: 'playwright-chromium',
+          browser_version: '159.0.8154.6'
+        }
+      }
+    }
+  }
+] to 21236:0
+2026-11-26T12:55:03.750Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:13.544Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'LogCreated',
+  logs: [
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:01.345Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Fixture "__browserstack_workerHook"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 22,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:01.377Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Fixture "__browserstack_testHook"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 9,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:01.421Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Launch browser',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 130,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:02.372Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Fixture "browser"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 11,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.062Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Create context',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 139,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.205Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Fixture "context"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 5,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.212Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Create page',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 75,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.306Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Evaluate',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 8,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.329Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Evaluate',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 2,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.333Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Evaluate',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 2,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.336Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Evaluate',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.338Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Fixture "homePage"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 0,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.345Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Navigate',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 9314,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:12.665Z',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 852,
+      hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+    }
+  ]
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/logs/batch)
+2026-11-26T12:55:13.549Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'HookRunFinished',
+  hook_run: {
+    type: 'hook',
+    hook_type: 'BEFORE_EACH',
+    framework: 'Playwright',
+    uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+    name: 'beforeEach hook',
+    result: 'passed',
+    test_run_id: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+    body: { lang: 'node', code: null },
+    scope: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+    custom_metadata: {},
+    tags: [],
+    scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+    file_name: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+    location: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+    vc_filepath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+    started_at: '2026-11-26T12:55:01.323Z',
+    finished_at: '2026-11-26T12:55:13.517Z'
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:55:13.801Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Processing batch event [
+  {
+    event_type: 'HookRunFinished',
+    hook_run: {
+      type: 'hook',
+      hook_type: 'BEFORE_EACH',
+      framework: 'Playwright',
+      uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+      name: 'beforeEach hook',
+      result: 'passed',
+      test_run_id: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      body: { lang: 'node', code: null },
+      scope: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+      custom_metadata: {},
+      tags: [],
+      scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+      file_name: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+      location: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+      vc_filepath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+      started_at: '2026-11-26T12:55:01.323Z',
+      finished_at: '2026-11-26T12:55:13.517Z'
+    }
+  }
+] to 21236:0
+2026-11-26T12:55:13.802Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:14.028Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'LogCreated',
+  logs: [
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:01.331Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Fixture "__browserstack_workerHook"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 25,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:01.364Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Fixture "__browserstack_testHook"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 9,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:01.407Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Launch browser',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 136,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:02.346Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Fixture "browser"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 21,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.031Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Create context',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 162,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.199Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Fixture "context"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 4,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.205Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Create page',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 81,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.306Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Evaluate',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 8,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.328Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Evaluate',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 2,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.332Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Evaluate',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 2,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.335Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Evaluate',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 2,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.337Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Fixture "homePage"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 0,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:03.345Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Navigate',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 9755,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'BEFORE_EACH',
+      timestamp: '2026-11-26T12:55:13.106Z',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 888,
+      hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+    }
+  ]
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/logs/batch)
+2026-11-26T12:55:14.038Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'HookRunFinished',
+  hook_run: {
+    type: 'hook',
+    hook_type: 'BEFORE_EACH',
+    framework: 'Playwright',
+    uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+    name: 'beforeEach hook',
+    result: 'passed',
+    test_run_id: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+    body: { lang: 'node', code: null },
+    scope: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+    custom_metadata: {},
+    tags: [],
+    scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+    file_name: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+    location: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+    vc_filepath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+    started_at: '2026-11-26T12:55:01.326Z',
+    finished_at: '2026-11-26T12:55:13.995Z'
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:55:15.817Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Processing batch event [
+  {
+    event_type: 'HookRunFinished',
+    hook_run: {
+      type: 'hook',
+      hook_type: 'BEFORE_EACH',
+      framework: 'Playwright',
+      uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+      name: 'beforeEach hook',
+      result: 'passed',
+      test_run_id: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      body: { lang: 'node', code: null },
+      scope: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+      custom_metadata: {},
+      tags: [],
+      scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+      file_name: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+      location: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+      vc_filepath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\tests\\employee.spec.ts',
+      started_at: '2026-11-26T12:55:01.326Z',
+      finished_at: '2026-11-26T12:55:13.995Z'
+    }
+  }
+] to 21236:0
+2026-11-26T12:55:15.818Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:16.039Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Processing batch event [
+  {
+    event_type: 'LogCreated',
+    logs: [
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:01.345Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Fixture "__browserstack_workerHook"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 22,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:01.377Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Fixture "__browserstack_testHook"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 9,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:01.421Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Launch browser',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 130,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:02.372Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Fixture "browser"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 11,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.062Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Create context',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 139,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.205Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Fixture "context"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 5,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.212Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Create page',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 75,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.306Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Evaluate',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 8,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.329Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Evaluate',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 2,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.333Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Evaluate',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 2,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.336Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Evaluate',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 1,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.338Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Fixture "homePage"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 0,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.345Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Navigate',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 9314,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:12.665Z',
+        uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f',
+        kind: 'TEST_STEP',
+        message: 'Expect "toBeVisible"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 852,
+        hook_run_uuid: '013b71c7-1b87-4b7c-8452-a1e03108729f'
+      }
+    ]
+  },
+  {
+    event_type: 'LogCreated',
+    logs: [
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:01.331Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Fixture "__browserstack_workerHook"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 25,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:01.364Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Fixture "__browserstack_testHook"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 9,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:01.407Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Launch browser',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 136,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:02.346Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Fixture "browser"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 21,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.031Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Create context',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 162,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.199Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Fixture "context"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 4,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.205Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Create page',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 81,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.306Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Evaluate',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 8,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.328Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Evaluate',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 2,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.332Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Evaluate',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 2,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.335Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Evaluate',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 2,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.337Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Fixture "homePage"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 0,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:03.345Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Navigate',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 9755,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      },
+      {
+        testFrameworkName: 'Playwright',
+        testFrameworkVersion: '1.65.1',
+        testFrameworkState: 'BEFORE_EACH',
+        timestamp: '2026-11-26T12:55:13.106Z',
+        uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49',
+        kind: 'TEST_STEP',
+        message: 'Expect "toBeVisible"',
+        level: 'passed',
+        fileName: '',
+        fileSize: _0x553017 { low: 0, high: 0, unsigned: false },
+        filePath: '',
+        attachmentType: '',
+        duration: 888,
+        hook_run_uuid: 'b8d228ca-c766-405f-b7a6-52a89607df49'
+      }
+    ]
+  }
+] to 21236:0
+2026-11-26T12:55:16.040Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:49.322Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'CBTSessionCreated',
+  test_run: {
+    uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+    integrations: { browserstack: [Object] }
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:55:49.406Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'LogCreated',
+  logs: [
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:13.526Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1735,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:15.263Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 887,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:16.152Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 843,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:16.996Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 915,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:17.913Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "Meenu"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 17,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:17.932Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "Mathew81865"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 13,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:17.948Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "81865"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 19,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:17.968Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 416,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:18.386Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1934,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:20.328Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1504,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:21.833Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 867,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:22.701Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 696,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:23.398Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 883,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:24.282Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 43,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:24.326Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 46,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:24.373Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "Meenu"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 18,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:24.393Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Wait for selector',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1340,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:25.734Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 45,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:25.782Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 42,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:25.826Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 38,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:25.865Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "Meenu_Mathew_81865"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 16,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:25.883Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "Meenu@1234"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 15,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:25.900Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "Meenu@1234"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 15,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:25.916Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 50,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:25.968Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1952,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:27.921Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 3376,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:31.298Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "Meenu_Mathew_81865"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 14,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:31.313Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 38,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:31.352Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 895,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:32.248Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toContainText"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 7,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:32.265Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1004,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:33.270Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 872,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:34.143Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 637,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:34.781Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1359,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:36.141Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "Meenu"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 26,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:36.169Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Wait for selector',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1862,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:38.031Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 32,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:38.064Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 49,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:38.114Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 42,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:38.157Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "2026-10-12"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 11,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    }
+  ]
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/logs/batch)
+2026-11-26T12:55:49.431Z CLI info [TEST REPORTING AND ANALYTICS:node]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  uploadAttachmentEvents: attachmentEvents=[{"testFrameworkName":"Playwright","testFrameworkVersion":"1.65.1","testFrameworkState":"TEST","timestamp":"2026-11-26T12:55:49.262Z","uuid":"f9c747ed-6cb1-529f-86bc-8ceb07863ab0","kind":"TEST_ATTACHMENT","level":"TestLevel","fileName":"video.webm","fileSize":{"low":1846243,"high":0,"unsigned":false},"filePath":"D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\test-results\\employee-OrangeHRM-Data-Dr-b4c70-nu-Admin---CAN---Matternity-chromium\\video.webm","attachmentType":"MANUAL_UPLOAD","test_run_uuid":"f9c747ed-6cb1-529f-86bc-8ceb07863ab0"}]
+2026-11-26T12:55:49.433Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'LogCreated',
+  logs: [
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:38.169Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Press "Tab"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 29,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:38.199Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 50,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:38.250Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Press "Control+A"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 8,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:38.259Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Press "Backspace"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 14,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:38.274Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "2026-10-12"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 12,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:38.286Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Press "Tab"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 9,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:38.296Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 32,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:38.329Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Wait for selector',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1327,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:39.657Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 47,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:39.705Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1406,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:41.113Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 889,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:42.003Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 870,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:42.874Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "Meenu_Mathew_81865"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 17,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:42.893Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 53,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:42.947Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 359,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:43.308Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 47,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:43.356Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 70,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:43.427Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 837,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:44.265Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1384,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:45.651Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 886,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:46.538Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Fill "81865"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 14,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:46.553Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 50,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:46.604Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1479,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:48.085Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 41,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:48.128Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 60,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:48.189Z',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 884,
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0'
+    }
+  ]
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/logs/batch)
+2026-11-26T12:55:49.433Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:49.434Z CLI info [TEST REPORTING AND ANALYTICS:node]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  uploadAttachmentEvents: transformedEvents=[{"kind":"TEST_ATTACHMENT","filePath":"D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\test-results\\employee-OrangeHRM-Data-Dr-b4c70-nu-Admin---CAN---Matternity-chromium\\video.webm","timestamp":"2026-11-26T12:55:49.262Z","fileName":"video.webm","fileSize":1846243,"attachmentType":"MANUAL_UPLOAD","test_run_uuid":"f9c747ed-6cb1-529f-86bc-8ceb07863ab0"}]
+2026-11-26T12:55:49.435Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:49.456Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'TestRunFinished',
+  logs: [
+    {
+      kind: 'TEST_ATTACHMENT',
+      filePath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\test-results\\employee-OrangeHRM-Data-Dr-b4c70-nu-Admin---CAN---Matternity-chromium\\video.webm',
+      timestamp: '2026-11-26T12:55:49.262Z',
+      test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      file_size: 1846243,
+      file_name: 'video.webm',
+      attachment_type: 'MANUAL_UPLOAD'
+    }
+  ],
+  test_run: {
+    type: 'test',
+    framework: 'Playwright',
+    uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+    name: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+    body: {
+      lang: 'javascript',
+      code: 'async ({\n' +
+        '      pimPage,\n' +
+        '      adminPage,\n' +
+        '      leavePage\n' +
+        '    }) => {\n' +
+        '      const uniqueId = `${Math.floor(10000 + Math.random() * 90000)}`;\n' +
+        '      const lastName = `${emp.LastName}${uniqueId}`;\n' +
+        '      const fullName = `${emp.FirstName} ${lastName}`;\n' +
+        '      const username = `${emp.UserName}_${uniqueId}`;\n' +
+        '      const leaveDate = formatLeaveDate(leave.LeaveDate, index);\n' +
+        '      _logger.Logger.info(`Starting Lifecycle [${index + 1}] -> Employee: "${emp.FirstName} ${emp.LastName}" | ID: ${uniqueId} | Role: ${emp.UserRole} | Username: ${username} | Leave: "${leave.LeaveType}" on ${leaveDate}`);\n' +
+        "      await _pomFixtures.test.step('1. PIM Module: Onboard employee from Excel data', async () => {\n" +
+        "        _logger.Logger.step('1. PIM Module: Employee Onboarding');\n" +
+        '        await pimPage.navigateToPim();\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+        '        await pimPage.openAddEmployeeForm();\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.addEmployeeHeading).toBeVisible();\n' +
+        '        await pimPage.onboardEmployee(emp.FirstName, lastName, uniqueId);\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Saved'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Employee "${emp.FirstName} ${emp.LastName}" (ID: ${uniqueId}) onboarded successfully.`);\n' +
+        '      });\n' +
+        "      await _pomFixtures.test.step('2. Admin Module: Assign RBAC role & verify user', async () => {\n" +
+        "        _logger.Logger.step('2. Admin Module: RBAC User Creation');\n" +
+        '        await adminPage.navigateToAdmin();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+        '        await adminPage.openAddUserForm();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.addUserHeading).toBeVisible();\n' +
+        '        await adminPage.createSystemUser(emp.UserRole, fullName, username, emp.Password);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Saved'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        await adminPage.searchSystemUser(username);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toContainText(emp.UserRole);\n' +
+        '        _logger.Logger.info(`Verified system user "${username}" with role "${emp.UserRole}" in Admin table.`);\n' +
+        '      });\n' +
+        "      await _pomFixtures.test.step('3. Leave Module: Assign leave from CSV data', async () => {\n" +
+        "        _logger.Logger.step('3. Leave Module: Leave Assignment');\n" +
+        '        await leavePage.navigateToLeave();\n' +
+        '        await (0, _pomFixtures.expect)(leavePage.leaveHeading).toBeVisible();\n' +
+        '        await leavePage.openAssignLeaveTab();\n' +
+        '        await (0, _pomFixtures.expect)(leavePage.assignLeaveHeading).toBeVisible();\n' +
+        '        await leavePage.assignLeaveToEmployee(fullName, leave.LeaveType, leaveDate);\n' +
+        '        await (0, _pomFixtures.expect)(leavePage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Saved'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Assigned "${leave.LeaveType}" to "${fullName}" for date ${leaveDate}.`);\n' +
+        '      });\n' +
+        "      await _pomFixtures.test.step('4. Cleanup: Delete system user & employee record', async () => {\n" +
+        "        _logger.Logger.step('4. Cleanup: Teardown Test Data');\n" +
+        '        await adminPage.navigateToAdmin();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+        '        await adminPage.searchSystemUser(username);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+        '        await adminPage.deleteSystemUser(username);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Deleted'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Deleted system user "${username}".`);\n' +
+        '        await pimPage.navigateToPim();\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+        '        await pimPage.searchEmployeeById(uniqueId);\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.employeeRowById(uniqueId)).toBeVisible();\n' +
+        '        await pimPage.deleteEmployeeById(uniqueId);\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Deleted'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Deleted employee record "${fullName}" (ID: ${uniqueId}). Cleanup complete.`);\n' +
+        '      });\n' +
+        '    }'
+    },
+    identifier: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+    scope: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+    scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+    custom_metadata: {},
+    meta: { steps: [Array] },
+    file_name: 'tests\\employee.spec.ts',
+    vc_filepath: '',
+    location: 'tests\\employee.spec.ts',
+    result: 'passed',
+    duration_in_ms: 48070,
+    started_at: '2026-11-26T12:55:01.283Z',
+    finished_at: '2026-11-26T12:55:49.353Z',
+    failure: null,
+    failure_type: undefined,
+    failure_reason: null,
+    retry_of: null,
+    tags: [],
+    customRerunParam: {
+      rerun_name: ' chromium employee.spec.ts OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) Lifecycle [1]: Meenu (Admin) - CAN - Matternity'
+    },
+    hooks: [ '013b71c7-1b87-4b7c-8452-a1e03108729f' ],
+    product_map: {
+      observability: true,
+      accessibility: false,
+      percy: false,
+      automate: true,
+      app_automate: false,
+      lts: false
+    },
+    integrations: { browserstack: [Object] }
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:55:49.957Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Processing batch event [
+  {
+    event_type: 'CBTSessionCreated',
+    test_run: {
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      integrations: {
+        browserstack: {
+          product: 'automate',
+          session_id: undefined,
+          capabilities: {
+            cloudProvider: 'local_grid',
+            browser: 'playwright-chromium',
+            browser_version: '159.0.8154.6',
+            platform: 'Windows',
+            platform_version: '11',
+            product: null,
+            capabilities: {}
+          },
+          platform: 'Windows',
+          platform_version: '11',
+          browser: 'playwright-chromium',
+          browser_version: '159.0.8154.6'
+        }
+      }
+    }
+  },
+  {
+    event_type: 'TestRunFinished',
+    logs: [
+      {
+        kind: 'TEST_ATTACHMENT',
+        filePath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\test-results\\employee-OrangeHRM-Data-Dr-b4c70-nu-Admin---CAN---Matternity-chromium\\video.webm',
+        timestamp: '2026-11-26T12:55:49.262Z',
+        test_run_uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+        file_size: 1846243,
+        file_name: 'video.webm',
+        attachment_type: 'MANUAL_UPLOAD'
+      }
+    ],
+    test_run: {
+      type: 'test',
+      framework: 'Playwright',
+      uuid: 'f9c747ed-6cb1-529f-86bc-8ceb07863ab0',
+      name: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+      body: {
+        lang: 'javascript',
+        code: 'async ({\n' +
+          '      pimPage,\n' +
+          '      adminPage,\n' +
+          '      leavePage\n' +
+          '    }) => {\n' +
+          '      const uniqueId = `${Math.floor(10000 + Math.random() * 90000)}`;\n' +
+          '      const lastName = `${emp.LastName}${uniqueId}`;\n' +
+          '      const fullName = `${emp.FirstName} ${lastName}`;\n' +
+          '      const username = `${emp.UserName}_${uniqueId}`;\n' +
+          '      const leaveDate = formatLeaveDate(leave.LeaveDate, index);\n' +
+          '      _logger.Logger.info(`Starting Lifecycle [${index + 1}] -> Employee: "${emp.FirstName} ${emp.LastName}" | ID: ${uniqueId} | Role: ${emp.UserRole} | Username: ${username} | Leave: "${leave.LeaveType}" on ${leaveDate}`);\n' +
+          "      await _pomFixtures.test.step('1. PIM Module: Onboard employee from Excel data', async () => {\n" +
+          "        _logger.Logger.step('1. PIM Module: Employee Onboarding');\n" +
+          '        await pimPage.navigateToPim();\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+          '        await pimPage.openAddEmployeeForm();\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.addEmployeeHeading).toBeVisible();\n' +
+          '        await pimPage.onboardEmployee(emp.FirstName, lastName, uniqueId);\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Saved'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        _logger.Logger.info(`Employee "${emp.FirstName} ${emp.LastName}" (ID: ${uniqueId}) onboarded successfully.`);\n' +
+          '      });\n' +
+          "      await _pomFixtures.test.step('2. Admin Module: Assign RBAC role & verify user', async () => {\n" +
+          "        _logger.Logger.step('2. Admin Module: RBAC User Creation');\n" +
+          '        await adminPage.navigateToAdmin();\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+          '        await adminPage.openAddUserForm();\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.addUserHeading).toBeVisible();\n' +
+          '        await adminPage.createSystemUser(emp.UserRole, fullName, username, emp.Password);\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Saved'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        await adminPage.searchSystemUser(username);\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toContainText(emp.UserRole);\n' +
+          '        _logger.Logger.info(`Verified system user "${username}" with role "${emp.UserRole}" in Admin table.`);\n' +
+          '      });\n' +
+          "      await _pomFixtures.test.step('3. Leave Module: Assign leave from CSV data', async () => {\n" +
+          "        _logger.Logger.step('3. Leave Module: Leave Assignment');\n" +
+          '        await leavePage.navigateToLeave();\n' +
+          '        await (0, _pomFixtures.expect)(leavePage.leaveHeading).toBeVisible();\n' +
+          '        await leavePage.openAssignLeaveTab();\n' +
+          '        await (0, _pomFixtures.expect)(leavePage.assignLeaveHeading).toBeVisible();\n' +
+          '        await leavePage.assignLeaveToEmployee(fullName, leave.LeaveType, leaveDate);\n' +
+          '        await (0, _pomFixtures.expect)(leavePage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Saved'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        _logger.Logger.info(`Assigned "${leave.LeaveType}" to "${fullName}" for date ${leaveDate}.`);\n' +
+          '      });\n' +
+          "      await _pomFixtures.test.step('4. Cleanup: Delete system user & employee record', async () => {\n" +
+          "        _logger.Logger.step('4. Cleanup: Teardown Test Data');\n" +
+          '        await adminPage.navigateToAdmin();\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+          '        await adminPage.searchSystemUser(username);\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+          '        await adminPage.deleteSystemUser(username);\n' +
+          '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Deleted'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        _logger.Logger.info(`Deleted system user "${username}".`);\n' +
+          '        await pimPage.navigateToPim();\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+          '        await pimPage.searchEmployeeById(uniqueId);\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.employeeRowById(uniqueId)).toBeVisible();\n' +
+          '        await pimPage.deleteEmployeeById(uniqueId);\n' +
+          '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+          "          hasText: 'Successfully Deleted'\n" +
+          '        })).toBeVisible({\n' +
+          '          timeout: 10000\n' +
+          '        });\n' +
+          '        _logger.Logger.info(`Deleted employee record "${fullName}" (ID: ${uniqueId}). Cleanup complete.`);\n' +
+          '      });\n' +
+          '    }'
+      },
+      identifier: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+      scope: 'Lifecycle [1]: Meenu (Admin) - CAN - Matternity',
+      scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+      custom_metadata: {},
+      meta: {
+        steps: [
+          {
+            id: '8b74775d-68a0-4499-a65f-9350f4aeadef',
+            parent_id: null,
+            parent_text: '',
+            text: '1. PIM Module: Onboard employee from Excel data',
+            keyword: null,
+            started_at: '2026-11-26T12:55:13.521Z',
+            duration: 6799,
+            result: 'passed',
+            failure: null,
+            failure_type: null
+          },
+          {
+            id: 'ae66dcf0-7a74-45e7-b7c1-dec3c781a809',
+            parent_id: null,
+            parent_text: '',
+            text: '2. Admin Module: Assign RBAC role & verify user',
+            keyword: null,
+            started_at: '2026-11-26T12:55:20.321Z',
+            duration: 11934,
+            result: 'passed',
+            failure: null,
+            failure_type: null
+          },
+          {
+            id: 'c56ec7d1-9a06-410c-89f1-8953861b5e58',
+            parent_id: null,
+            parent_text: '',
+            text: '3. Leave Module: Assign leave from CSV data',
+            keyword: null,
+            started_at: '2026-11-26T12:55:32.256Z',
+            duration: 8855,
+            result: 'passed',
+            failure: null,
+            failure_type: null
+          },
+          {
+            id: 'b7c3e1c3-ae8c-4041-9cfd-4f77bd6cb9e5',
+            parent_id: null,
+            parent_text: '',
+            text: '4. Cleanup: Delete system user & employee record',
+            keyword: null,
+            started_at: '2026-11-26T12:55:41.112Z',
+            duration: 7961,
+            result: 'passed',
+            failure: null,
+            failure_type: null
+          }
+        ]
+      },
+      file_name: 'tests\\employee.spec.ts',
+      vc_filepath: '',
+      location: 'tests\\employee.spec.ts',
+      result: 'passed',
+      duration_in_ms: 48070,
+      started_at: '2026-11-26T12:55:01.283Z',
+      finished_at: '2026-11-26T12:55:49.353Z',
+      failure: null,
+      failure_type: undefined,
+      failure_reason: null,
+      retry_of: null,
+      tags: [],
+      customRerunParam: {
+        rerun_name: ' chromium employee.spec.ts OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) Lifecycle [1]: Meenu (Admin) - CAN - Matternity'
+      },
+      hooks: [ '013b71c7-1b87-4b7c-8452-a1e03108729f' ],
+      product_map: {
+        observability: true,
+        accessibility: false,
+        percy: false,
+        automate: true,
+        app_automate: false,
+        lts: false
+      },
+      integrations: {
+        browserstack: {
+          product: 'automate',
+          capabilities: {
+            cloudProvider: 'local_grid',
+            browser: 'playwright-chromium',
+            browser_version: '159.0.8154.6',
+            platform: 'Windows',
+            platform_version: '11',
+            product: null,
+            capabilities: {}
+          },
+          platform: 'Windows',
+          platform_version: '11',
+          browser: 'playwright-chromium',
+          browser_version: '159.0.8154.6'
+        }
+      }
+    }
+  }
+] to 21236:0
+2026-11-26T12:55:49.958Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:50.721Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'CBTSessionCreated',
+  test_run: {
+    uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+    integrations: { browserstack: [Object] }
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:55:50.781Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'LogCreated',
+  logs: [
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:14.010Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 2114,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:16.125Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 940,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:17.066Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 768,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:17.835Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 898,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:18.734Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "Priya"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 23,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:18.759Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "John57732"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 15,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:18.782Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "57732"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 17,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:18.800Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 936,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:19.738Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1925,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:21.670Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1017,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:22.689Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 878,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:23.568Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 658,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:24.227Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 885,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:25.114Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 39,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:25.154Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 49,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:25.204Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "Priya"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 15,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:25.221Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Wait for selector',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1853,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:27.076Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 40,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:27.119Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 44,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:27.163Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 55,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:27.220Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "Priya_John_57732"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 12,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:27.233Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "Priya@1234"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 17,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:27.251Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "Priya@1234"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 22,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:27.274Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 35,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:27.310Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1890,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:29.201Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 3691,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:32.893Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "Priya_John_57732"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 13,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:32.907Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 39,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:32.947Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 873,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:33.822Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toContainText"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 7,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:33.836Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1102,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:34.939Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 879,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:35.819Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1195,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:37.015Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 954,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:37.970Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "Priya"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 13,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:37.984Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Wait for selector',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1845,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:39.830Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 43,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:39.874Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 41,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:39.916Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 50,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:39.967Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "2026-01-12"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 13,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    }
+  ]
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/logs/batch)
+2026-11-26T12:55:50.800Z CLI info [TEST REPORTING AND ANALYTICS:node]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  uploadAttachmentEvents: attachmentEvents=[{"testFrameworkName":"Playwright","testFrameworkVersion":"1.65.1","testFrameworkState":"TEST","timestamp":"2026-11-26T12:55:50.667Z","uuid":"b2d1c158-ccf2-5076-9f77-d1e0cf89b536","kind":"TEST_ATTACHMENT","level":"TestLevel","fileName":"video.webm","fileSize":{"low":1976564,"high":0,"unsigned":false},"filePath":"D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\test-results\\employee-OrangeHRM-Data-Dr-69241-le-2-Priya-ESS---CAN---FMLA-chromium\\video.webm","attachmentType":"MANUAL_UPLOAD","test_run_uuid":"b2d1c158-ccf2-5076-9f77-d1e0cf89b536"}]
+2026-11-26T12:55:50.802Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'LogCreated',
+  logs: [
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:39.981Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Press "Tab"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 14,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:39.996Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 43,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:40.039Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Press "Control+A"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 4,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:40.044Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Press "Backspace"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 3,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:40.048Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "2026-01-12"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 30,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:40.079Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Press "Tab"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 11,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:40.092Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 42,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:40.136Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Wait for selector',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1332,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:41.470Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 51,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:41.522Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 857,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:42.381Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1364,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:43.747Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 874,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:44.623Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "Priya_John_57732"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 14,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:44.638Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 43,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:44.682Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 891,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:45.575Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 65,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:45.642Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 63,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:45.706Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 871,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:46.578Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 1056,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:47.635Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 904,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:48.542Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Fill "57732"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 37,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:48.581Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 52,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:48.635Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 885,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:49.521Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 26,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:49.548Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Click',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 56,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    },
+    {
+      testFrameworkName: 'Playwright',
+      testFrameworkVersion: '1.65.1',
+      testFrameworkState: 'TEST',
+      timestamp: '2026-11-26T12:55:49.606Z',
+      uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      kind: 'TEST_STEP',
+      message: 'Expect "toBeVisible"',
+      level: 'passed',
+      fileName: '',
+      fileSize: [_0x553017],
+      filePath: '',
+      attachmentType: '',
+      duration: 896,
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536'
+    }
+  ]
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/logs/batch)
+2026-11-26T12:55:50.802Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:50.803Z CLI info [TEST REPORTING AND ANALYTICS:node]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  uploadAttachmentEvents: transformedEvents=[{"kind":"TEST_ATTACHMENT","filePath":"D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\test-results\\employee-OrangeHRM-Data-Dr-69241-le-2-Priya-ESS---CAN---FMLA-chromium\\video.webm","timestamp":"2026-11-26T12:55:50.667Z","fileName":"video.webm","fileSize":1976564,"attachmentType":"MANUAL_UPLOAD","test_run_uuid":"b2d1c158-ccf2-5076-9f77-d1e0cf89b536"}]
+2026-11-26T12:55:50.803Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:50.816Z CLI info [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Added the event {
+  event_type: 'TestRunFinished',
+  logs: [
+    {
+      kind: 'TEST_ATTACHMENT',
+      filePath: 'D:\\CI_CD_DEMO\\Playwright\\OrangeHRM_BrowserStack\\test-results\\employee-OrangeHRM-Data-Dr-69241-le-2-Priya-ESS---CAN---FMLA-chromium\\video.webm',
+      timestamp: '2026-11-26T12:55:50.667Z',
+      test_run_uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+      file_size: 1976564,
+      file_name: 'video.webm',
+      attachment_type: 'MANUAL_UPLOAD'
+    }
+  ],
+  test_run: {
+    type: 'test',
+    framework: 'Playwright',
+    uuid: 'b2d1c158-ccf2-5076-9f77-d1e0cf89b536',
+    name: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+    body: {
+      lang: 'javascript',
+      code: 'async ({\n' +
+        '      pimPage,\n' +
+        '      adminPage,\n' +
+        '      leavePage\n' +
+        '    }) => {\n' +
+        '      const uniqueId = `${Math.floor(10000 + Math.random() * 90000)}`;\n' +
+        '      const lastName = `${emp.LastName}${uniqueId}`;\n' +
+        '      const fullName = `${emp.FirstName} ${lastName}`;\n' +
+        '      const username = `${emp.UserName}_${uniqueId}`;\n' +
+        '      const leaveDate = formatLeaveDate(leave.LeaveDate, index);\n' +
+        '      _logger.Logger.info(`Starting Lifecycle [${index + 1}] -> Employee: "${emp.FirstName} ${emp.LastName}" | ID: ${uniqueId} | Role: ${emp.UserRole} | Username: ${username} | Leave: "${leave.LeaveType}" on ${leaveDate}`);\n' +
+        "      await _pomFixtures.test.step('1. PIM Module: Onboard employee from Excel data', async () => {\n" +
+        "        _logger.Logger.step('1. PIM Module: Employee Onboarding');\n" +
+        '        await pimPage.navigateToPim();\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+        '        await pimPage.openAddEmployeeForm();\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.addEmployeeHeading).toBeVisible();\n' +
+        '        await pimPage.onboardEmployee(emp.FirstName, lastName, uniqueId);\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Saved'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Employee "${emp.FirstName} ${emp.LastName}" (ID: ${uniqueId}) onboarded successfully.`);\n' +
+        '      });\n' +
+        "      await _pomFixtures.test.step('2. Admin Module: Assign RBAC role & verify user', async () => {\n" +
+        "        _logger.Logger.step('2. Admin Module: RBAC User Creation');\n" +
+        '        await adminPage.navigateToAdmin();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+        '        await adminPage.openAddUserForm();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.addUserHeading).toBeVisible();\n' +
+        '        await adminPage.createSystemUser(emp.UserRole, fullName, username, emp.Password);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Saved'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        await adminPage.searchSystemUser(username);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toContainText(emp.UserRole);\n' +
+        '        _logger.Logger.info(`Verified system user "${username}" with role "${emp.UserRole}" in Admin table.`);\n' +
+        '      });\n' +
+        "      await _pomFixtures.test.step('3. Leave Module: Assign leave from CSV data', async () => {\n" +
+        "        _logger.Logger.step('3. Leave Module: Leave Assignment');\n" +
+        '        await leavePage.navigateToLeave();\n' +
+        '        await (0, _pomFixtures.expect)(leavePage.leaveHeading).toBeVisible();\n' +
+        '        await leavePage.openAssignLeaveTab();\n' +
+        '        await (0, _pomFixtures.expect)(leavePage.assignLeaveHeading).toBeVisible();\n' +
+        '        await leavePage.assignLeaveToEmployee(fullName, leave.LeaveType, leaveDate);\n' +
+        '        await (0, _pomFixtures.expect)(leavePage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Saved'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Assigned "${leave.LeaveType}" to "${fullName}" for date ${leaveDate}.`);\n' +
+        '      });\n' +
+        "      await _pomFixtures.test.step('4. Cleanup: Delete system user & employee record', async () => {\n" +
+        "        _logger.Logger.step('4. Cleanup: Teardown Test Data');\n" +
+        '        await adminPage.navigateToAdmin();\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.adminHeading).toBeVisible();\n' +
+        '        await adminPage.searchSystemUser(username);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.userRowByUsername(username)).toBeVisible();\n' +
+        '        await adminPage.deleteSystemUser(username);\n' +
+        '        await (0, _pomFixtures.expect)(adminPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Deleted'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Deleted system user "${username}".`);\n' +
+        '        await pimPage.navigateToPim();\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.pimHeading).toBeVisible();\n' +
+        '        await pimPage.searchEmployeeById(uniqueId);\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.employeeRowById(uniqueId)).toBeVisible();\n' +
+        '        await pimPage.deleteEmployeeById(uniqueId);\n' +
+        '        await (0, _pomFixtures.expect)(pimPage.toastMessage.filter({\n' +
+        "          hasText: 'Successfully Deleted'\n" +
+        '        })).toBeVisible({\n' +
+        '          timeout: 10000\n' +
+        '        });\n' +
+        '        _logger.Logger.info(`Deleted employee record "${fullName}" (ID: ${uniqueId}). Cleanup complete.`);\n' +
+        '      });\n' +
+        '    }'
+    },
+    identifier: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+    scope: 'Lifecycle [2]: Priya (ESS) - CAN - FMLA',
+    scopes: [ 'OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)' ],
+    custom_metadata: {},
+    meta: { steps: [Array] },
+    file_name: 'tests\\employee.spec.ts',
+    vc_filepath: '',
+    location: 'tests\\employee.spec.ts',
+    result: 'passed',
+    duration_in_ms: 49463,
+    started_at: '2026-11-26T12:55:01.280Z',
+    finished_at: '2026-11-26T12:55:50.743Z',
+    failure: null,
+    failure_type: undefined,
+    failure_reason: null,
+    retry_of: null,
+    tags: [],
+    customRerunParam: {
+      rerun_name: ' chromium employee.spec.ts OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV) Lifecycle [2]: Priya (ESS) - CAN - FMLA'
+    },
+    hooks: [ 'b8d228ca-c766-405f-b7a6-52a89607df49' ],
+    product_map: {
+      observability: true,
+      accessibility: false,
+      percy: false,
+      automate: true,
+      app_automate: false,
+      lts: false
+    },
+    integrations: { browserstack: [Object] }
+  }
+} to 21236:0 (target=/api/v2/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr/batch)
+2026-11-26T12:55:51.168Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making GET request to https://api.browserstack.com
+2026-11-26T12:55:51.172Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:55:51.173Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://collector-observability.browserstack.com
+2026-11-26T12:56:06.176Z CLI error [testhub:request-queue-handler]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Shutdown drain exceeded 15000ms budget; proceeding with build stop while 16 batch request(s) settle in the background
+2026-11-26T12:56:06.177Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making PUT request to https://collector-observability.browserstack.com
+2026-11-26T12:56:10.358Z CLI info [testhub:module]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  stopBuild: pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr request={"finished_at":"2026-11-26T12:55:51.167Z","finished_metadata":[],"custom_metadata":{}} response={"data":""}
+2026-11-26T12:56:10.364Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://api.browserstack.com
+2026-11-26T12:56:13.502Z CLI info [TEST REPORTING AND ANALYTICS:module]  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  Visit https://automation.browserstack.com/builds/pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr to view build report, insights, and many more debugging information all at one place!
+2026-11-26T12:56:13.570Z CLI info  [pdzmjur5d9birits2a4cnp3lufqzswcgvyxmb5wr]  [2bb15604-ea3d-4e00-80a7-c0c5246c0a4b]  [PRODUCTION] Making POST request to https://eds.browserstack.com

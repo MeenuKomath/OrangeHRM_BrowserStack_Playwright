@@ -43,12 +43,22 @@ function formatLeaveDate(rawDate?: string | number, offsetDays = 0): string {
 
 test.describe('OrangeHRM Data-Driven Employee Lifecycle (Excel + CSV)', () => {
 
-    test.beforeEach(async ({ homePage }) => {
+    test.beforeEach(async ({ page, homePage }) => {
 
-        Logger.info('Navigating to OrangeHRM Dashboard using authenticated storageState...');
+        Logger.info('Navigating to OrangeHRM Dashboard...');
         await homePage.navigateToDashboard();
-        await expect(homePage.dashboardHeading).toBeVisible();
+
+        if (page.url().includes('/auth/login')) {
+
+            Logger.warn('No active session detected on remote worker; logging in via UI...');
+            await expect(homePage.usernameInput).toBeVisible({ timeout: 20000 });
+            await homePage.login(process.env.ADMIN_USERNAME || 'Admin',process.env.ADMIN_PASSWORD || 'admin123');
+        }
+
+        await expect(homePage.dashboardHeading).toBeVisible({ timeout: 20000 });
+        Logger.info('Dashboard verified and ready.');
     });
+
 
     employeeRows.forEach((emp, index) => {
 
